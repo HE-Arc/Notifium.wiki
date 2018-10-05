@@ -1,6 +1,4 @@
-# Développement mobile - cahier des charges
-
-## Description
+# Description
 On souhaite faire une application qui nous lance des alertes en fonctions de différentes conditions. Elle va devoir tourner en tâche de fonds et pouvoir notifier (on choisit le message que ça nous affiche), lancer des déclencheurs pour des applications tels que IFTTT ou lancer une alarme.
 
 **Idées de conditions possibles :**
@@ -11,13 +9,13 @@ On souhaite faire une application qui nous lance des alertes en fonctions de dif
 - Batterie
 - Données mobiles
 
-## Contraintes
+# Contraintes
 - Application android
 - Utilisation d’AndroidStudio
 - Persistance des données
 - Utilisation d’au moins deux capteurs
 
-## Objectifs
+# Objectifs
 **Minimum vital**
 
 1. Lancer des notifications textuelles
