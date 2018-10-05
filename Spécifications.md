@@ -14,8 +14,8 @@ Lorsqu'on swippe de gauche à droite ou droite à gauche, cela supprime la notif
 
 1. Au sommet, il y a un textbox pour définir le nom.
 2. En-dessous on sélectionne le signalement.
-3. En-dessous, on lui sélectionne un type de condition et la liste des paramètres apparaissent juste dessous.
-4. En-dessous, on sélectionne un signalement et la liste des paramètres apparaissent juste dessous.
+3. En-dessous, on lui sélectionne un type de condition, puis la liste des paramètres apparaît juste dessous.
+4. En-dessous, on sélectionne un signalement,puis la liste des paramètres apparaît juste dessous.
 
 # Types de condition
 
