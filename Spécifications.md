@@ -12,7 +12,10 @@ Lorsqu'on swippe de gauche à droite ou droite à gauche, cela supprime la notif
 
 ## Edition notification
 
-Au sommet, il y a un textbox pour définir le nom. En-dessous on sélectionne le signalement. En-dessous, on lui sélectionne un type de condition et la liste des paramètres apparaissent juste dessous. En-dessous, on sélectionne un signalement et la liste des paramètres apparaissent juste dessous.
+1. Au sommet, il y a un textbox pour définir le nom.
+2. En-dessous on sélectionne le signalement.
+3. En-dessous, on lui sélectionne un type de condition et la liste des paramètres apparaissent juste dessous.
+4. En-dessous, on sélectionne un signalement et la liste des paramètres apparaissent juste dessous.
 
 # Types de condition
 
@@ -28,7 +31,7 @@ Les différents types de configurations :
 
 On doit pouvoir sélectionner une zone géolocalisée avec un certain rayon et choisir si le déclencheur se lance à l'entrée ou la sortie.
 
-## BAtterie
+## Batterie
 
 On doit pouvoir lancer une alerte quand la batterie descend en-dessous d'un certain seuil ou quand il dépasse un certain seuil.
 
