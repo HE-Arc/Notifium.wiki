@@ -1,0 +1,1 @@
+Pour visualizer les mockups cloner le repository et ouvrez la page docs/export/index.html dans votre navigateur
