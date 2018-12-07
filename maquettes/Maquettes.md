@@ -1,13 +1,13 @@
 # Creation
-## Closed
-![](images/configalertemain.png)
+## Main
+![](maquettes/images/configalertemain.png)
 ## Time
-![](images/configalertetempsunique.png)
+![](maquettes/images/configalertetempsunique.png)
 ## Repetition
-![](images/configalertetempsrepetition.png)
+![](maquettes/images/configalertetempsrepetition.png)
 ## Batterie
-![](images/configalertebatterie.png)
+![](maquettes/images/configalertebatterie.png)
 ## Location
-![](images/configalertelocation.png)
+![](maquettes/images/configalertelocation.png)
 # List
-![](images/listalertes.png)
+![](maquettes/images/listalertes.png)
