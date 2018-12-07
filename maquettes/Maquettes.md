@@ -1,3 +1,8 @@
+# Lien vers le fichier original
+[Lien du fichier au format Pencil](maquettes/maquette.epgz)
+
+*il vaut mieux cloner le repository du wiki pour genre de fichier*
+
 # Creation
 ## Main
 ![](maquettes/images/configalertemain.png)
