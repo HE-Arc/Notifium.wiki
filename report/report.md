@@ -10,7 +10,7 @@ linestretch: 1.2
 output: pdf_document
 ---
 
-# Indroduction
+# Introduction
 Le but ce projet a tout d'abord été d'améliorer nos connaissances en développement d'applications Android.
 
 # Analyse de besoins
@@ -24,17 +24,43 @@ Les alertes pourront se déclencher selon les critères suivant :
 - Le niveau batterie
 - La position GPS
 
-Pour le temps nous nous sommes également fixé de pouvoir utiliser avoir des alertes périodiques.
+Pour le temps nous nous sommes également fixé de pouvoir utiliser avoir des alertes périodiques. C'est-à-dire avoir la possibilités d'avoir une alerte qui va se répéter au selon le jour de la semaine, le jour du mois ou tous les N jours.
 
 ## Exigences non-fonctionnelles
-<!-- todo -->
+### Codage
+Nous avons choisi d'utiliser le design pattern singleton pour toutes nos classes gestionnaires
+qui devaient être appelées depuis plusieurs endroits, ceci pour éviter de devoir les mettre comme
+attributs dans toutes les autres classes.
+### Maintenabilité
+Grâce à une bonne modularisation des classes, la compréhension, la maintenance et l'amélioration
+du code de l'application est relativement simple.
+### Ergonomie
+Les interactions sont simples, nous utilisons des parties du Material Design de Google avec AppTheme de l'API 28, ce qui rend l'interface assez conventionnelle.
+
 # Conception
-<!-- todo -->
+
 ## Architecture logiciel
-<!-- todo -->
-## Spécification
-<!-- todo -->
+
+La partie logique des alertes étant assez complexe, nous l'avons pré-designer dans un UML.
+
+![](../UML/Class_diagram.png)
+
+
 ## Maquettes
+Afin d'avoir tous une même idée général de l'aspect visuel de projet nous avons créer quelques maquettes.
+
+![](../maquettes/images/configalertemain.png)
+### Temps
+![](../maquettes/images/configalertetempsunique.png)
+### Repetition
+![](../maquettes/images/configalertetempsrepetition.png)
+### Batterie
+![](../maquettes/images/configalertebatterie.png)
+### Location
+![](../maquettes/images/configalertelocation.png)
+### List
+![](../maquettes/images/listalertes.png)
+
 <!-- todo -->
 
 # Développement et réalisation
