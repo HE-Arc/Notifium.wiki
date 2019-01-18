@@ -8,6 +8,9 @@ date: "Haute École Arc, le 10 janvier 2019"
 geometry: margin=2cm
 linestretch: 1.2
 output: pdf_document
+toc: toc
+header-includes: |
+    \usepackage{lscape}
 ---
 
 # Introduction
@@ -45,25 +48,10 @@ Les interactions sont intuitives, nous utilisons des parties du Material Design 
 
 La partie logique des alertes étant assez complexe, nous l'avons pré-designé dans un UML.
 
-![](../UML/Class_diagram.png)
-
-
 ## Maquettes
 Afin d'avoir tous une même idée général de l'aspect visuel du projet nous avons créé quelques maquettes.
 
-![](../maquettes/images/configalertemain.png)
-### Temps
-![](../maquettes/images/configalertetempsunique.png)
-### Repetition
-![](../maquettes/images/configalertetempsrepetition.png)
-### Batterie
-![](../maquettes/images/configalertebatterie.png)
-### Location
-![](../maquettes/images/configalertelocation.png)
-### List
-![](../maquettes/images/listalertes.png)
 
-<!-- todo -->
 
 # Développement et réalisation
 Lors du développement, chacun s'est vu attribué un ensemble de tâche définissant un pilier de l'application. Chacun de ses piliers était initialement indépendant et ceux-ci ont été mis en relation lors du premier déploiement sur un périphérique réel.
@@ -124,4 +112,73 @@ Cela nous a également permis de découvrir Android Studio
 <!-- todo -->
 
 # Annexes
-<!-- todo -->
+
+## Maquettes
+
+\begin{figure}[!htb]
+   \begin{minipage}{0.49\textwidth}
+     \centering
+     \includegraphics{../maquettes/images/listalertes.png}
+     \caption{Menu principal}
+   \end{minipage}
+   \hfill
+   \begin{minipage}{0.49\textwidth}
+     \centering
+     \includegraphics{../maquettes/images/configalertemain.png}
+     \caption{Menu de configuration d'alerte}
+   \end{minipage}
+\end{figure}
+
+\begin{figure}[!htb]
+   \begin{minipage}{0.49\textwidth}
+     \centering
+     \includegraphics{../maquettes/images/configalertetempsunique.png}
+     \caption{Configuration alerte en temps unique}
+   \end{minipage}
+   \hfill
+   \begin{minipage}{0.49\textwidth}
+     \centering
+     \includegraphics{../maquettes/images/configalertetempsrepetition.png}
+     \caption{Configuration alerte en temps avec répétion}
+   \end{minipage}
+\end{figure}
+
+\begin{figure}[!htb]
+   \begin{minipage}{0.1\textwidth}
+     \centering
+     \includegraphics{../maquettes/images/configalertebatterie.png}
+     \caption{Configuration alerte batterie}
+   \end{minipage}\hfill
+   \begin{minipage}{0.1\textwidth}
+     \centering
+     \includegraphics{../maquettes/images/configalertelocation.png}
+     \caption{Configuration alerte location}
+   \end{minipage}
+\end{figure}
+
+\newpage
+
+\begin{landscape}
+    \section{Planification}
+    \begin{figure}[!htb]
+       \begin{minipage}{0.2\textwidth}
+         \centering
+         \includegraphics{../Planification/Planification.jpg}
+         \caption{Planification}
+       \end{minipage}
+    \end{figure}
+\end{landscape}
+
+
+\newpage
+
+\begin{landscape}
+    \section{UML}
+    \begin{figure}[!htb]
+       \begin{minipage}{1.30\textwidth}
+         \centering
+         \includegraphics{../UML/Class_diagram.png}
+         \caption{Diagramme de classe UML}
+       \end{minipage}
+    \end{figure}
+\end{landscape}
