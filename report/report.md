@@ -102,11 +102,23 @@ TODO: à compléter
 ## État final du projet
 <!-- todo -->
 ## Possibilités d'améliorations
-<!-- todo -->
+
+Bien que Notifium soit fonctionnel dans son état final, l'expérience utilisateur reste médiocre dans sa globalité car l'application manque de certaines fonctionnalités, celles-ci sont citées ci-dessous
+
+##### Utilisation de google map
+Pour l'instant l'application permet de sélectionner des coordonnées géographiques au travers de deux textbox, une pour la longitude, l'autre pour la latitude. L'amélioration consisterais à placer une carte utilisant l'api GoogleMap afin que l'utilisateur puisse choisir l'emplacement aisément. La mise en place d'une telle interface est un processus assez complexe pour donner à l'utilisateur également la possibilité de placer des marqueurs sur la carte.
+
+##### Edition d'une alerte
+
+##### IFTTT
+
+##### Synchroniser avec un compte Google
+
+##### Recharger uniquement les données nécessaire dans le service (à préciser <--)
 
 # Conclusion
 <!-- todo -->
-Cela nous a également permis de découvrir  Android Studio
+Cela nous a également permis de découvrir Android Studio
 
 # Sources
 <!-- todo -->
