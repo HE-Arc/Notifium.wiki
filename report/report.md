@@ -123,6 +123,15 @@ Travailler sur le service, la sauvegarde et la communication avec l'application 
 # Sources
 <!-- todo -->
 
+## Fabien
+
+- 20.10.2018 : https://fabcirablog.weebly.com/blog/creating-a-never-ending-background-service-in-android
+  C'est un exemple de service qui tourne constamment, donc qu'il redémarre dès qu'il s'arrête, et qui lance périodiquement du code
+- 10.11.2018 : https://developer.android.com/training/notify-user/build-notification#java
+  C'est de la documentation pour envoyer des notifications.
+- 16.11.2018 :  http://dostmuhammad.com/blog/how-to-play-ringtonealarmnotification-sound-in-android/
+  C'est de la documentation pour lancer des sonneries.
+
 # Annexes
 
 ## Maquettes
