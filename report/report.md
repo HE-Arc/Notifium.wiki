@@ -79,11 +79,19 @@ Les triggers effectue un "OR" entre eux, quant aux conditions elles effectuent u
 
 Fabien s'est occupé de la partie arrière de l'application, le service tournant en arrière-plan veillant à évaluer de manière régulière les différentes alertes et de les déclencher si nécessaire.
 
-TODO: à compléter
+Dans l'API 28, il y a deux approches pour obtenir un programme qui tourne en tâche de fond. Il est possible de créer une seconde application qui tourne en fond. Cela impliquerait de mettre en place une base de données aux quelles les deux applications auraient accès. Cette solution semblait un peu lourde. La seconde solution qui a été choisie était de créer un service, associé à un broadcast reciever. Le broadcast reciever est en charge de démarrer le service à chaque fois qu'Android ferme l'application ou que le téléphone redémarre.
 
-[...]
+Le service crée d'abord un channel de notification qui lui permettra d'envoyer des notifications et  crée un timer qui, à chaque seconde, recontrôle la liste des alertes. Si une alerte est évaluée à vrai, le service lance une notification dans le channel et démarre la sonnerie.
 
-<!-- todo -->
+Un petit système a été mis en place pour éviter que l'alerte renvoie constamment une notification. La première fois que l'alerte est déclenchée, on l'ajoute à une liste. Comme ça, si on est toujours dans la zone géolocalisée ou à la même heure et même minute, lorsqu'on réévalue la condition on ne lance pas de notification si elle est toujours valide.
+
+### Sauvegarde
+
+Fabien s'est occupé de la sauvegarde des alertes et de la communication entre l'application et le service. Le choix s'est porté sur la lecture et écriture d'un fichier au format JSON. 
+
+Pour la sérialisation / désérialisation, le choix c'est porté sur la bibliothèque Gson. Cette bibliothèque n'est pas capable de sérialiser par elle même les types LocalTime et LocalDate. Comme la sauvegarde par d'une alerte, il a fallut changé le contexte de sérialisation depuis l'alerte et, par conséquent, créer nos propres classe pour sérialiser / désérialiser les alertes, les déclencheurs et les conditions.
+
+Ainsi l'application va modifier le fichier JSON à chaque modification. Le service lui lit les données. Pour la communication entre les deux parties, il a été envisagé de mettre en place un binding de service. En effet, si on lance l'application, puis on redémarre le téléphone et rouvre l'application, le service existe déjà. Il faudrait récupérer une référence du service dans l'application. Malheureusement dans l'état actuel des choses, cela fait crasher le service. Par manque de temps, il a été convenu d'abandonner cette solution et de simplement recharger la liste des alertes à chaque contrôle. Ainsi l'application et le service fonctionne indépendamment l'un de l'autre.
 
 # Bilan
 <!-- todo -->
@@ -107,6 +115,10 @@ Pour l'instant l'application permet de sélectionner des coordonnées géographi
 # Conclusion
 <!-- todo -->
 Cela nous a également permis de découvrir Android Studio
+
+## Fabien
+
+Travailler sur le service, la sauvegarde et la communication avec l'application m'a énormément appris sur le contexte et le fonctionnement interne d'Android. Je déplore le manque de constance sur la méthodologie appliquée entre les différentes API. Par ailleurs les procédés à mettre en place me semblent bancals.
 
 # Sources
 <!-- todo -->
