@@ -14,10 +14,17 @@ header-includes: |
 ---
 
 # Introduction
-Le but ce projet à tout d'abord été d'améliorer nos connaissances en développement d'applications Android.
+L'application mobile a été développée au sein du cours d'applications Android. L'objectif de cette application est de gérer nos différentes alertes. Elles  peuvent s'activer en fonction de différents types de conditions (date, heure, géolocalisation, batterie, etc.). L'idée, à termes, est de regroupé tous les déclencheurs possibles pour un smartphone dans cette application, mais seulement quelques-uns sont implémentés dans cette application.
 
 # Analyse de besoins
-Le but principal que nous nous sommes posé était de pouvoir avoir une gestion d'alerte sur mobile. En utilisant les notifications (d'où le nom du projet), proposées par Android.
+L'application devait comprendre au moins deux des quatre points suivants :
+
+- Mesure de performance
+- Persistance des données
+- Gestion de l'utilisation d'un moyen de communication
+- Utilisation d'au moins deux capteurs
+
+La persistance des données et l'utilisation d'au moins deux capteurs (GPS, niveau de batterie) ont été sélectionnés.
 
 ## Exigences fonctionnelles
 Le cœur de l'application étant les alertes, nous nous devons d'avoir une gestion simple pour pouvoir les maintenir.
@@ -27,7 +34,7 @@ Les alertes pourront se déclencher selon les critères suivant :
 - Le niveau batterie
 - La position GPS
 
-Pour le temps nous nous sommes également fixé de pouvoir utiliser avoir des alertes périodiques. C'est-à-dire avoir la possibilité d'avoir une alerte qui va se répéter selon le jour de la semaine, du mois, de l'année ou tout les N jours.
+Nous avons traités le critère du temps de différentes manières. Cela peut être un moment unique ou périodique. C'est-à-dire qu'il est possible de définir une alerte qui va se répéter selon les jours de la semaine, du mois, de l'année ou tout les N jours.
 
 ## Exigences non-fonctionnelles
 ### Codage
@@ -36,8 +43,7 @@ qui devaient être appelées depuis plusieurs endroits, ceci pour éviter de dev
 attributs dans toutes les autres classes.
 
 ### Maintenabilité
-Grâce à une bonne modularisation des classes, la compréhension, la maintenance et l'amélioration
-du code de l'application est relativement aisée.
+Grâce à une bonne modularisation des classes, la compréhension, la maintenance et l'amélioration du code de l'application est relativement aisée.
 
 ### Ergonomie
 Les interactions sont intuitives, nous utilisons des parties du Material Design de Google avec AppTheme de l'API 28, ce qui rend l'interface assez conventionnelle.
