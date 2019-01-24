@@ -77,25 +77,45 @@ Haute-École Arc
 ...
 
 ---
-## Stockage
-...
-
-===
-### JSON
-- Liste d'alertes -> liste de triggers -> liste de conditions
-- Accessible depuis l'application et le service.
-- Utilisable partout
-
-===
-### Sérialisation
-- Gson
-- LocalTime & LocalDate
-
----
 ## Service
 - Toujours actif
 - Séparé de l'application
+
+===
+### Fonctionnement
+- Evaluation des alertes
 - Actif périodiquement
+
+===
+### Redémarrage
+- Broadcast reciever
+- Propre Contexte
+- Binding
+
+===
+### Notifications
+- Channel
+- Une seule activation
+
+===
+### Sonnerie
+- Une seule sonnerie
+- Durée limitée
+
+---
+## Stockage
+- Accessibilité
+- Simplicité
+
+===
+### JSON
+- Sauvegarde des alertes
+- Bilbiothèque Gson
+
+===
+### Sérialisation
+- LocalTime & LocalDate
+- JsonObject
 
 ---
 ## Démonstration
