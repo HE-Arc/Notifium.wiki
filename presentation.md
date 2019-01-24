@@ -59,7 +59,8 @@ Haute-École Arc
 
 ---
 ## Interfaces graphiques
-...
+- Liste d'alertes
+- Création d'alertes
 
 ===
 ### La liste des alertes
