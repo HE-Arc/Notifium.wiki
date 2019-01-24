@@ -60,6 +60,14 @@ Haute-École Arc
 ---
 ## Interfaces graphiques
 ===
+### La liste des alertes
+- Divers filtres
+- Suppression d'alerte
+- Accès à l'ajout d'une alerte
+===
+![](img/listAlert.jpeg)
+### La création d'une alerte
+===
 ![](img/addAlertTime.jpeg)
 ===
 ![](img/addAlertPeriodicDay.jpeg)
@@ -72,18 +80,6 @@ Haute-École Arc
 ===
 ![](img/addAlertBattery.jpeg)
 
-===
-### La liste des alertes
-- Divers filtres
-- Suppression d'alerte
-- Accès à l'ajout d'une alerte
-===
-![](img/listAlert.jpeg)
-
-===
-### La création d'une alerte
-===
-...
 
 ---
 ## Stockage
@@ -120,4 +116,3 @@ Haute-École Arc
 
 ---
 ## Questions
-...
