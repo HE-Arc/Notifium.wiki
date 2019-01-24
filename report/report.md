@@ -81,6 +81,8 @@ Celle-ci va évaluer la condition d'une manière spécifique à la condition en 
 Les alertes possèdent des triggers et ceux-ci possèdent des conditions. En suivant une telle logique il est alors possible d'avoir plusieurs façon de déclencher une même alerte.
 Les triggers effectue un "OR" entre eux, quant aux conditions elles effectuent un "AND" entre elles.
 
+Initialement les alertes devaient se différencier par leur hashcode. Celui-ci est obtenu en combinant ceux des déclencheurs qui eux-mêmes génèrent le leur avec ceux des conditions. Cependant nous avons découvert que la fonction retournant cette fameuse valeur subit des débordements et provoque des OverFlowException. Ceci fausse donc la récupération et même l'insertion des alertes dans certains cas. Afin de contourner cela nous utilisons uniquement le nom des alertes.
+
 ### Service
 
 Fabien s'est occupé de la partie arrière de l'application, le service tournant en arrière-plan veillant à évaluer de manière régulière les différentes alertes et de les déclencher si nécessaire.
@@ -93,7 +95,7 @@ Un petit système a été mis en place pour éviter que l'alerte renvoie constam
 
 ### Sauvegarde
 
-Fabien s'est occupé de la sauvegarde des alertes et de la communication entre l'application et le service. Le choix s'est porté sur la lecture et écriture d'un fichier au format JSON. 
+Fabien s'est occupé de la sauvegarde des alertes et de la communication entre l'application et le service. Le choix s'est porté sur la lecture et écriture d'un fichier au format JSON.
 
 Pour la sérialisation / désérialisation, le choix c'est porté sur la bibliothèque Gson. Cette bibliothèque n'est pas capable de sérialiser par elle même les types LocalTime et LocalDate. Comme la sauvegarde par d'une alerte, il a fallut changé le contexte de sérialisation depuis l'alerte et, par conséquent, créer nos propres classe pour sérialiser / désérialiser les alertes, les déclencheurs et les conditions.
 
@@ -109,6 +111,9 @@ Bien que Notifium soit fonctionnel dans son état final, l'expérience utilisate
 
 ##### Utilisation de google map
 Pour l'instant l'application permet de sélectionner des coordonnées géographiques au travers de deux textbox, une pour la longitude, l'autre pour la latitude. L'amélioration consisterais à placer une carte utilisant l'api GoogleMap afin que l'utilisateur puisse choisir l'emplacement aisément. La mise en place d'une telle interface est un processus assez complexe pour donner à l'utilisateur également la possibilité de placer des marqueurs sur la carte.
+
+##### Correction de la fonction de hashage
+Dans la version actuelle de l'application la fonction de hashage génère des OverFlowException. Il faudrait alors réimplémenter cette fonction correctement en veillant à ne pas déborder.
 
 ##### Edition d'une alerte
 
