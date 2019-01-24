@@ -59,17 +59,30 @@ Haute-École Arc
 
 ---
 ## Interfaces graphiques
-...
+===
+![](img/addAlertTime.jpeg)
+===
+![](img/addAlertPeriodicDay.jpeg)
+===
+![](img/addAlertPeriodicWeek.jpeg)
+===
+![](img/addAlertPeriodicMonth.jpeg)
+===
+![](img/addAlertLocation.jpeg)
+===
+![](img/addAlertBattery.jpeg)
 
 ===
 ### La liste des alertes
 - Divers filtres
 - Suppression d'alerte
 - Accès à l'ajout d'une alerte
+===
+![](img/listAlert.jpeg)
 
 ===
 ### La création d'une alerte
-=======
+===
 ...
 
 ---
@@ -92,6 +105,8 @@ Haute-École Arc
 - Toujours actif
 - Séparé de l'application
 - Actif périodiquement
+===
+![](img/notifications.jpeg)
 
 ---
 ## Démonstration
