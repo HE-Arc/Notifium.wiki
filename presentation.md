@@ -4,6 +4,7 @@ Raphaël Margueron / Fabien Mottier / Segan Salomon
 Haute-École Arc
 
 25 janvier 2018
+
 ===
 ## Sommaire
 1. Application
@@ -13,62 +14,92 @@ Haute-École Arc
 5. Service
 6. Démonstration
 7. Améliorations possibles
+
 ---
-
-
 ## Application
 - Application natives Android (java)
 - Système d'alertes centralisé
 - Notifications
+
 ---
-
-
 ## Alertes
-- Heure / Date
-- Position GPS
+- Temporelles
+- Positionnelles
 - Batterie
+
 ===
-## Déclencheurs (trigger)
+#### Fonctionnement
+- Gérées par ApplicationStorage
+- Liste de conditions
+- Evaluation en cascade
+
 ===
-## Conditions (conditions)
+### AlertStorage
+- Gestion des alertes
+- Singleton
+
+===
+### Déclencheurs (trigger)
+- Contenu dans une alerte
+- ET logique
+
+===
+#### Fonctionnement
+- Liste de conditions
+- Méthode d'évaluation
+
+===
+### Conditions (conditions)
+- Contenu dans un déclencheur
+- OU logique
+
+===
+#### Fonctionnement
+- Méthode d'évaluation
+
 ---
-
-
 ## Interfaces graphiques
+...
+
 ===
 ### La listes des activités
+...
+
 ===
 ### La création d'une activité
+...
+
 ---
-
-
 ## Stockage
+...
+
 ===
 ### JSON
 - Liste d'alertes -> liste de triggers -> liste de conditions
 - Accessible depuis l'application et le service.
 - Utilisable partout
+
 ===
 ### Sérialisation
 - Gson
 - LocalTime & LocalDate
+
 ---
 ## Service
 - Toujours actif
 - Séparé de l'application
 - Actif périodiquement
+
 ---
-
-
 ## Démonstration
+...
+
 ---
-
-
 ## Améliorations possibles
 - Editer une alerte
 - Google maps
 - IFTTT
+
 ---
-
-
 ## Questions
+...
