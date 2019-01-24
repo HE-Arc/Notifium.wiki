@@ -29,7 +29,7 @@ Haute-École Arc
 
 ===
 #### Fonctionnement
-- Gérées par ApplicationStorage
+- Gérées par AlertStorage
 - Liste de conditions
 - Evaluation en cascade
 
@@ -62,11 +62,13 @@ Haute-École Arc
 ...
 
 ===
-### La listes des activités
-...
+### La liste des alertes
+- Divers filtres
+- Suppression d'alerte
+- Accès à l'ajout d'une alerte
 
 ===
-### La création d'une activité
+### La création d'une alerte
 ...
 
 ---
