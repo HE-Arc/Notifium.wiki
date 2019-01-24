@@ -1,5 +1,5 @@
 # Notifium
-Raphaël Margueron / Fabien Mottier / Segan Salomon
+R. Margueron / F. Mottier / S. Salomon
 
 Haute-École Arc
 
