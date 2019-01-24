@@ -5,7 +5,6 @@ Haute-École Arc
 
 25 janvier 2018
 
-![](./img/listAlert.jpeg)
 ===
 ## Sommaire
 1. Application
@@ -70,6 +69,7 @@ Haute-École Arc
 
 ===
 ### La création d'une alerte
+=======
 ...
 
 ---
