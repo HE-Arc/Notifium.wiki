@@ -63,13 +63,16 @@ Haute-École Arc
 
 ===
 ### La liste des alertes
+![imageList]('./img/listAlert.jpeg')
+
+===
+### La liste des alertes
 - Divers filtres
 - Suppression d'alerte
 - Accès à l'ajout d'une alerte
 
 ===
 ### La création d'une alerte
-=======
 ...
 
 ---
