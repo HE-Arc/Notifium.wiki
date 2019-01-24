@@ -4,6 +4,8 @@ Raphaël Margueron / Fabien Mottier / Segan Salomon
 Haute-École Arc
 
 25 janvier 2018
+
+![](./img/listAlert.jpeg)
 ===
 ## Sommaire
 1. Application
