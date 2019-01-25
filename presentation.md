@@ -142,7 +142,6 @@ Haute-École Arc
 ## Conclusion
 - Interfaces graphiques rébarbatifs et complexes
 -
-- Régression des outils pour les services autonomes
-
+- Régression des outils pour les services
 ---
 ## Questions
