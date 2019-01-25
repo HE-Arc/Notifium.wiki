@@ -57,6 +57,24 @@ Haute-École Arc
 - Méthode d'évaluation
 
 ---
+## Géolocalisation
+- Complexe
+- Natif
+- Google
+
+===
+### LocationManager
+- Fourni par android
+- Récupère la position
+- GPS
+- Network
+
+===
+### LocationResolver
+- Wrapper de LocationManager
+- Fournit la position
+
+---
 ## Interfaces graphiques
 ===
 ### La liste des alertes
@@ -141,7 +159,7 @@ Haute-École Arc
 ---
 ## Conclusion
 - Interfaces graphiques rébarbatifs et complexes
--
+- Localisation complexe à fournir à l'utilisateur
 - Régression des outils pour les services
 ---
 ## Questions
