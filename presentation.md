@@ -1,5 +1,5 @@
 # Notifium
-Raphaël Margueron / Fabien Mottier / Segan Salomon
+R. Margueron / F. Mottier / S. Salomon
 
 Haute-École Arc
 
@@ -59,22 +59,27 @@ Haute-École Arc
 
 ---
 ## Interfaces graphiques
-- Liste d'alertes
-- Création d'alertes
-
-===
-### La liste des alertes
-![imageList]('./img/listAlert.jpeg')
-
 ===
 ### La liste des alertes
 - Divers filtres
 - Suppression d'alerte
 - Accès à l'ajout d'une alerte
-
 ===
+![](img/listAlert.jpeg)
 ### La création d'une alerte
-...
+===
+![](img/addAlertTime.jpeg)
+===
+![](img/addAlertPeriodicDay.jpeg)
+===
+![](img/addAlertPeriodicWeek.jpeg)
+===
+![](img/addAlertPeriodicMonth.jpeg)
+===
+![](img/addAlertLocation.jpeg)
+===
+![](img/addAlertBattery.jpeg)
+
 
 ---
 ## Service
@@ -96,6 +101,8 @@ Haute-École Arc
 ### Notifications
 - Channel
 - Une seule activation
+===
+![](img/notifications.jpeg)
 
 ===
 ### Sonnerie
@@ -119,7 +126,6 @@ Haute-École Arc
 
 ---
 ## Démonstration
-...
 
 ---
 ## Améliorations possibles
@@ -129,4 +135,3 @@ Haute-École Arc
 
 ---
 ## Questions
-...
