@@ -5,21 +5,20 @@ Haute-École Arc
 
 25 janvier 2018
 
+---
+## Application
+- Application natives Android (java)
+- API 28
+- Système centralisé d'alertes
+- Notifications
 ===
 ## Sommaire
-1. Application
 2. Alertes
 3. Interfaces graphiques
 4. Stockage
 5. Service
 6. Démonstration
 7. Améliorations possibles
-
----
-## Application
-- Application natives Android (java)
-- Système d'alertes centralisé
-- Notifications
 
 ---
 ## Alertes
@@ -31,7 +30,7 @@ Haute-École Arc
 #### Fonctionnement
 - Gérées par AlertStorage
 - Liste de conditions
-- Evaluation en cascade
+- Évaluation en cascade
 
 ===
 ### AlertStorage
@@ -67,6 +66,8 @@ Haute-École Arc
 ===
 ![](img/listAlert.jpeg)
 ### La création d'une alerte
+- Vérification des inputs
+- Menu adaptatif
 ===
 ![](img/addAlertTime.jpeg)
 ===
@@ -80,7 +81,6 @@ Haute-École Arc
 ===
 ![](img/addAlertBattery.jpeg)
 
-
 ---
 ## Service
 - Toujours actif
@@ -88,7 +88,7 @@ Haute-École Arc
 
 ===
 ### Fonctionnement
-- Evaluation des alertes
+- Évaluation des alertes
 - Actif périodiquement
 
 ===
