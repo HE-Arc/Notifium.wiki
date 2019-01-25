@@ -82,6 +82,11 @@ Haute-École Arc
 ![](img/addAlertBattery.jpeg)
 
 ---
+## Permissions
+- Obligatoire
+- Impose l'autorisation
+
+---
 ## Service
 - Toujours actif
 - Séparé de l'application
@@ -132,6 +137,12 @@ Haute-École Arc
 - Editer une alerte
 - Google maps
 - IFTTT
+
+---
+## Conclusion
+- Interfaces graphiques rébarbatifs et complexes
+-
+- Régression des outils pour les services autonomes
 
 ---
 ## Questions
