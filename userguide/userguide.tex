@@ -33,12 +33,13 @@
 \tableofcontents
 
 \section{But de l'application}
-Le but de l'application est de notifier l'utilisateur sur plusieurs types d'alertes.
+Le but de l'application est de notifier l'utilisateur au travers de plusieurs types d'alertes.
+Ce qui rend notifium différent des autres applications disponibles et la possiblité de croiser des conditions pour déclencher une alarme.
 
 \newpage
 
 \section{Gestion des alertes}
-La gestion des alertes s'effectue depuis le menu principale de l'application, il s'ouvre au démarrage de l'application.
+La gestion des alertes s'effectue depuis le menu principal de l'application, il s'ouvre au démarrage de l'application.
 
 \begin{figure}[!ht]
     \centering
@@ -47,18 +48,18 @@ La gestion des alertes s'effectue depuis le menu principale de l'application, il
 
 \begin{enumerate}
     \item Permet de filtrer les alertes selon leurs types.
-    \item Listes des alertes dans le type actuel (ici, géolocalisation).
-    \item Permet de supprimer l'alerte.
-    \item Permet atteindre le menu de création d'alerte.
+    \item Liste des alertes dans le type actuel (ici, géolocalisation).
+    \item Permet de supprimer une alerte.
+    \item Permet d'atteindre le menu de création d'alerte.
 \end{enumerate}
 
 \newpage
 
 \section{Création d'une alerte}
 
-Pour créer un alerte, rendez-vous dans le menu de création depuis le menu principale en cliquant sur le bouton plus.
+Pour créer une alerte, rendez-vous dans le menu de création depuis le menu principale en cliquant sur le bouton plus.
 
-Pour chacun des types alerte suivant il est possible de les configurer (points 3/4/5). Il peut être configurer pour la même alerte.
+Pour chacun des types d'alerte suivant il est possible de les configurer (points 3/4/5). Il peut être configurer pour la même alerte.
 
 \begin{figure}[!ht]
     \centering
@@ -68,17 +69,17 @@ Pour chacun des types alerte suivant il est possible de les configurer (points 3
 \begin{enumerate}
     \item Spécifier le nom l'alerte
     \item Description de l'alerte
-    \item Active l'alerte en mode temps
-    \item Active l'alerte en mode emplacement
-    \item Active l'alerte en mode batterie
-    \item Permet d'enregistrer l'alerte un fois configuré
+    \item Ajout un déclencheur temporel
+    \item Ajout un déclencheur positionel
+    \item Ajout un déclencheur de charge restante de l'appareil
+    \item Permet d'enregistrer l'alerte une fois configurée
 \end{enumerate}
 
 \newpage
 
 \subsection{Temps}
 
-En cochant la case temps il est possible d'avoir une alerte que s'active selon divers paramètres temporels.
+En cochant la case temps il est possible d'avoir une alerte qui s'active selon divers paramètres temporels.
 
 \begin{figure}[!ht]
     \centering
@@ -86,8 +87,8 @@ En cochant la case temps il est possible d'avoir une alerte que s'active selon d
 \end{figure}
 
 \begin{enumerate}
-    \item Sélectionne l'heure de déclanchement de l'alerte
-    \item La date de déclanchement de l'alerte
+    \item Sélectionner l'heure de déclenchement de l'alerte
+    \item La date de déclenchement de l'alerte
     \item Active ou non la périodicité de l'alerte, débloque la possibilité d'avoir les configurations suivantes
     \begin{itemize}
         \item Périodicité Jour
@@ -100,7 +101,7 @@ En cochant la case temps il est possible d'avoir une alerte que s'active selon d
 
 \subsubsection{Périodicité Jour}
 
-Il est possible d'activé l'alarme pour quelle sonne tous les N jours avec N configurable.
+Il est possible d'activer l'alarme pour qu'elle sonne tous les N jours avec N configurable.
 
 \begin{figure}[!ht]
     \centering
@@ -108,17 +109,17 @@ Il est possible d'activé l'alarme pour quelle sonne tous les N jours avec N con
 \end{figure}
 
 \begin{enumerate}
-    \item Tous les combien de jour doit sonnée l'alerte
+    \item Tous les combiens de jour doit sonner l'alerte
     \item À partir de quel jour.
 \end{enumerate}
 
-A noter que l'heure de déclanchement de l'alerte est la même que celle citée dans la rubrique Temps.
+A noter que l'heure de déclenchement de l'alerte est la même que celle citée dans la rubrique Temps.
 
 \newpage
 
 \subsubsection{Périodicité Semaine}
 
-Il est possible de configurer l'alerte pour quelle sonne, par exemple tous les Jeudi et Samedi de la semaine.
+Il est possible de configurer l'alerte pour qu'elle sonne, par exemple tous les Jeudi et Samedi de la semaine.
 
 \begin{figure}[!ht]
     \centering
@@ -126,12 +127,12 @@ Il est possible de configurer l'alerte pour quelle sonne, par exemple tous les J
 \end{figure}
 
 \begin{enumerate}
-    \item Cocher (en rose) les jours de la semaine où l'alerte doit notifier.
+    \item Cocher (en rose) les jours de la semaine où l'alerte doit s'enclencher.
 \end{enumerate}
 
-La lettre dans la case correspond à la première du jour de la semaine.
+La lettre dans la case correspond à la première lettre du jour de la semaine.
 
-A noter que l'heure de déclanchement de l'alerte est la même que celle citée dans la rubrique Temps.
+A noter que l'heure de déclenchement de l'alerte est la même que celle citée dans la rubrique Temps.
 
 \newpage
 
@@ -145,16 +146,16 @@ Il est possible d'avoir une alerte qui s'active tous les N jours du mois avec la
 \end{figure}
 
 \begin{enumerate}
-    \item Choix du jour du mois sur laquel l'alerte doit notifier.
+    \item Choix du jour du mois sur lequel l'alerte doit s'enclencher.
 \end{enumerate}
 
-A noter que l'heure de déclanchement de l'alerte est la même que celle citée dans la rubrique Temps.
+A noter que l'heure de déclenchement de l'alerte est la même que celle citée dans la rubrique Temps.
 
 \newpage
 
 \subsection{Position GPS}
 
-Il est possible de choisir une zone dans laquelle l'alerte va être émise. Il faut que la géolocalisation du téléphone soit activé et que les droit sur l'application ont été accepté.
+Il est possible de choisir une zone dans laquelle l'alerte va être émise. Il faut que la géolocalisation du téléphone soit activée et que les droits sur l'application aient été accepté.
 
 \begin{figure}[!ht]
     \centering
@@ -162,16 +163,16 @@ Il est possible de choisir une zone dans laquelle l'alerte va être émise. Il f
 \end{figure}
 
 \begin{enumerate}
-    \item Latitude de la position où l'alerte doit notifier.
-    \item Longitude de la position où l'alerte doit notifier.
-    \item Taille du rayon dans lequel l'alerte doit notifier.
+    \item Latitude de la position à laquelle l'alerte doit réagir.
+    \item Longitude de la position à laquelle l'alerte doit réagir.
+    \item Rayon dans lequel l'alerte doit réagir.
 \end{enumerate}
 
 \newpage
 
 \subsection{Batterie}
 
-Il est possible de sélectionner un niveau de batterie auquel la alerte va être activée :
+Il est possible de sélectionner un seuil de charge restante de batterie pour lequel l'alerte va être déclenchée :
 
 \begin{figure}[!ht]
     \centering
@@ -179,14 +180,14 @@ Il est possible de sélectionner un niveau de batterie auquel la alerte va être
 \end{figure}
 
 \begin{enumerate}
-    \item Pourcentage de batterie avec laquelle l'alerte doit notifier
+    \item Seuil de charge restante de batterie en pourcentage pour lequel l'alerte va être déclenchée
 \end{enumerate}
 
 \newpage
 
 \section{Notification}
 
-Une fois les conditions de l'alerte rempli le téléphone va sonner si la sonnerie du téléphone est activé et émettre une notification.
+Une fois les conditions de l'alerte remplies le téléphone va sonner si la sonnerie du téléphone est activée et émettre une notification.
 
 \begin{figure}[!ht]
     \centering
@@ -194,7 +195,7 @@ Une fois les conditions de l'alerte rempli le téléphone va sonner si la sonner
 \end{figure}
 
 \begin{enumerate}
-    \item Exemple de notification rendu dans le menu notification du téléphone.
+    \item Exemple de notification émise par Notifium dans le menu déroulant du téléphone.
 \end{enumerate}
 
 \end{document}
