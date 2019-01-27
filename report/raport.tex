@@ -64,7 +64,7 @@
 L'application mobile a été développée au sein du cours d'applications Android.
 L'objectif de cette application est de gérer nos différentes alertes.
 Elles peuvent s'activer en fonction de différents types de conditions (date, heure, géolocalisation, batterie, etc.).
-L'idée, à termes, est de regroupé tous les déclencheurs possibles pour un smartphone dans cette application, mais seulement quelques-uns sont implémentés dans cette application.
+L'idée, à termes, est de regrouper tous les déclencheurs possibles pour un smartphone dans cette application, mais seulement quelques-uns sont implémentés dans cette application.
 
 \chapter{Analyse de besoins}
 
@@ -106,28 +106,28 @@ Les interactions sont intuitives, nous utilisons des parties du Material Design 
 
 \section{Planification}
 
-Afin de débuter le projet dans les meilleurs conditions possible, nous avons réalisé un diagramme Gantt listant toutes les tâches à réaliser et attribuées aux membres du groupe.
+Afin de débuter le projet dans les meilleurs conditions possibles, nous avons réalisé un diagramme Gantt listant toutes les tâches à réaliser et attribuées aux membres du groupe.
 Il se trouve dans les annexes \autoref{planification}.
 
 \section{Architecture logicielle}
 
-La partie logique des alertes étant assez complexe, nous l'avons pré-designé dans un UML. Il se trouve dans les annexes \autoref{uml}.
+La partie logique des alertes étant assez complexe, nous l'avons pré-designée dans un UML. Il se trouve dans les annexes \autoref{uml}.
 
 \subsection{Maquettes}
 
-Afin d'avoir tous une même idée général de l'aspect visuel du projet nous avons créé quelques maquettes, vous les trouverez dans les annexes \autoref{maquettes}.
+Afin d'avoir tous une même idée générale de l'aspect visuel du projet nous avons créé quelques maquettes, vous les trouverez dans les annexes \autoref{maquettes}.
 
 \chapter{Développement et réalisation}
 
-Lors du développement, chacun s'est vu attribué un ensemble de tâche définissant un pilier de l'application.
+Lors du développement, chacun s'est vu attribué un ensemble de tâches définissant un pilier de l'application.
 Chacun de ses piliers était initialement indépendant et ceux-ci ont été mis en relation lors du premier déploiement sur un périphérique réel.
 
 \section{Partie métier}
 
 Segan s'est occupé de la partie métier en implémentant les alertes avec leurs différents types de conditions ainsi que la présentation de celle-ci avec une liste pouvant être filtrée.
 Les alertes possèdent des triggers et ceux-ci possèdent des conditions.
-En suivant une telle logique il est alors possible d'avoir plusieurs façon de déclencher une même alerte.
-Les triggers effectue un "OR" entre eux, quant aux conditions elles effectuent un "AND" entre elles.
+En suivant une telle logique il est alors possible d'avoir plusieurs façons de déclencher une même alerte.
+Les déclencheurs effectuent un "OR" entre eux, quant aux conditions elles effectuent un "AND" entre elles.
 
 Afin de faciliter la gestion des conditions, l'implémentation d'une interface était nécessaire car les conditions n'ont pas nécessairement de lien entre elles.
 Cependant elles doivent toutes implémenter la méthode
@@ -135,10 +135,6 @@ Cependant elles doivent toutes implémenter la méthode
 public bool evaluate() {}
 \end{lstlisting}
 Celle-ci va évaluer la condition d'une manière spécifique à la condition en fonction de son type.
-
-Les alertes possèdent des triggers et ceux-ci possèdent des conditions.
-En suivant une telle logique il est alors possible d'avoir plusieurs façon de déclencher une même alerte.
-Les triggers effectue un "OR" entre eux, quant aux conditions elles effectuent un "AND" entre elles.
 
 Initialement les alertes devaient se différencier par leur hashcode.
 Celui-ci est obtenu en combinant ceux des déclencheurs qui eux-mêmes génèrent le leur avec ceux des conditions.
@@ -168,35 +164,35 @@ Les options a gérer sont les suivantes :
     \item Le niveau batterie
 \end{itemize}
 
-Pour chacune de ces options, une interface correspondante dû être développée et chargé dans l'instance de l'activité.
+Pour chacune de ces options, une interface correspondante a dû être développée et chargée dans l'instance de l'activité.
 
 \subsection{Dynamisme}
 
 Pour l'ajout d'alerte une interface dynamique était nécessaire afin de ne pas noyer l'utilisateur parmi les options de création.
 Il fallait une interface qui puisse s'adapter en fonction des options sélectionnés.
-Pour se faires nous avons jouer sur la visibilité des \textit{LinearLayout}s.
+Pour ce faire, nous avons joué sur la visibilité des \textit{LinearLayout}s.
 
-L'interface est donc constitue d'une multitude des \textit{LinearLayout}s qui sont affichés ou cachés en fonction des entrées utilisateurs.
+L'interface est donc constitué d'une multitude des \textit{LinearLayout}s qui sont affichés ou cachés en fonction des entrées utilisateurs.
 
 \subsection{Top menu}
 
 Pour quitter l'activité, un bouton d'annulation a été ajouté en haut de l'écran.
-Pour ce faire nous avons utilisé la classe \textit{MenuInflater} qui nous a permis d'ajouter ce menu à notre activité.
+Pour ce faire, nous avons utilisé la classe \textit{MenuInflater} qui nous a permis d'ajouter ce menu à notre activité.
 
-Puis pour traiter les actions de ce menu, nous avons redéfini la fonction \textit{onOptionsItemSelected} qui nous a permis ajouter l'action d'annulation.
+Puis, pour traiter les actions de ce menu, nous avons redéfini la fonction \textit{onOptionsItemSelected} qui nous a permis d'ajouter l'action d'annulation.
 
 \subsection{Validation de formulaire}
 
-Étant donnée la complexité de notre code métier, nous avons dû effectué une validation de formulaire tout autant complexe pour ne pas laisser à l'utilisateur la possibilité de créer des alertes qui n'ont aucun sens.
-Pour chaque contrôles nous avons dû faire vérifier si la configuration des options sélectionnées était valide.
-Pour ce faire, nous avons ajouté à chaque éléments graphique sur l'événement de modification l'appel d'une fonction \textit{UpdateSave}.
+Étant donné la complexité de notre code métier, nous avons dû effectué une validation du formulaire tout autant complexe pour ne pas laisser à l'utilisateur la possibilité de créer des alertes qui n'ont aucun sens.
+Pour chaque contrôle, nous avons dû vérifier si la configuration des options sélectionnées étaient valides.
+Pour ce faire, nous avons ajouté à chaque élément graphique,  sur l'événement de modification, l'appel d'une fonction \textit{UpdateSave}.
 Cette fonction va mettre à jour la propriété \textit{Enabled} du bouton de sauvegarde en fonction de la validité du formulaire.
 
 La validité du formulaire est basé sur les principes suivants :
 \begin{itemize}
-    \item L'alert doit avoir un nom et une description.
-    \item Au moins une catégorie de Trigger doit être activé.
-    \item Si la catégorie temps périodique est sélectionnée il doit il y avoir un type de condition sélectionnée.
+    \item L'alerte doit avoir un nom et une description.
+    \item Au moins une catégorie de Trigger doit être activée.
+    \item Si la catégorie "temps périodique" est sélectionnée, il doit y avoir un type de condition périodique sélectionné.
     \item Pour les conditions périodiques :
     \begin{itemize}
         \item Pour tous les N jours, un numéro doit être sélectionné
@@ -217,15 +213,15 @@ L'utilisation du design pattern \textit{Builder} aurai pu être utile.
 
 Fabien s'est occupé de la partie arrière de l'application, le service tournant en arrière-plan veille à évaluer de manière régulière les différentes alertes et de les déclencher si nécessaire.
 
-L'implémentation d'un programme qui tourne en tâche de fonds sans instance de l'application a grandement changé au fil des API sans conserver de rétro-compatibilité. Cela signifie que l'implémentation pour l'API 23, n'a plus rien à voir dans l'API 26. Dans l'API 28, La plupart des développeurs restent sur le principe d'utiliser un service qui tourne en arrière-plan, alors que l'approche souhaitée dans l'API 28 est de créer deux applications autonomes dont une qui tourne en tâche de fond.
+L'implémentation d'un programme qui tourne en tâche de fond sans instance de l'application a grandement changé au fil des API sans conserver de rétro-compatibilité. Cela signifie que l'implémentation pour l'API 23, n'a plus rien à voir avec celle pour l'API 26. Dans l'API 28, La plupart des développeurs restent sur le principe d'utiliser un service qui tourne en arrière-plan, alors que l'approche souhaitée dans l'API 28 est de créer deux applications autonomes dont une qui tourne en tâche de fond.
 
 N'ayant aucune connaissance en la matière, nous avons suivi ce que faisaient les développeurs en ligne. Nous sommes donc resté sur un service qui tourne en arrière-plan.
 
-Cependant, comme le service n'a plus vocation à tourner sans l'application. Nous ne pouvons plus interrompre la fermeture du service, lors de la fermeture de l'application. Nous avons donc mis en place un broadcast reciever lancé à la fermeture du service pour le redémarrer. Il est aussi utilisé pour démarrer le service au démarrage de l'application.
+Cependant, comme le service n'a plus vocation à tourner sans l'application, nous ne pouvons plus interrompre la fermeture du service, lors de la fermeture de l'application. Nous avons donc mis en place un broadcast reciever lancé à la fermeture du service pour le redémarrer. Il est aussi utilisé pour démarrer le service au démarrage de l'application.
 
 Pour analyser régulièrement les alertes, le service utilise un timer qui déclenche un TimerTask, tâche accomplie lors du tic du timer. Le service va ainsi déclencher cette tâche chaque seconde. Il va boucler sur la liste des alertes et les évaluer. Si elles sont vraies, il lance une notification correspondante et la sonnerie.
 
-Le service doit au préalable un channel de notification pour ensuite lancer les notifications à l'intérieur de celui-ci. Pour éviter que le service lance une notification à chaque seconde dans si la ou les conditions restent vraies, on l'ajoute à une liste et la notification n'est pas déclenchée si l'alerte se trouve dans la liste.
+Le service doit au préalable créer un channel de notification pour pouvoir lancer par la suite les notifications à l'intérieur de celui-ci. Pour éviter que le service lance une notification à chaque seconde si la ou les conditions restent vraies, on l'ajoute à une liste et la notification n'est pas déclenchée si l'alerte se trouve dans la liste. Cette liste est stockée dans un fichier JSON lorsque le service se ferme et est lu lorsqu'il redémarre.
 
 Le service ne démarre qu'une seule fois la sonnerie, qu'importe le nombre de noficiations et dure 5 secondes.
 
@@ -237,12 +233,12 @@ Fabien s'est occupé de la sauvegarde des alertes et de la communication entre l
 Le choix s'est porté sur la lecture et écriture d'un fichier au format JSON.
 
 Pour la sérialisation / désérialisation, le choix c'est porté sur la bibliothèque Gson.
-Cette bibliothèque n'est pas capable de sérialiser par elle même les types LocalTime et LocalDate.
+Cette bibliothèque n'est pas capable de sérialiser par elle-même les types LocalTime et LocalDate.
 Comme la sauvegarde démarre par la sérialisation de la liste d'alertes, il a fallut changé le contexte de sérialisation depuis l'alerte et, par conséquent, créer nos propres classe pour sérialiser / désérialiser les alertes, les déclencheurs et les conditions.
 
 Ainsi l'application va modifier le fichier JSON à chaque modification.
 Le service lui lit les données.
-Pour recharger les données après modification, il a été envisagé de binder l'isntance du service dans le contexte de l'application au redémarrage de celle-ci et d'utiliser un broadcast reciever pour demander au service de recharger ses données.
+Pour recharger les données après modification, il a été envisagé de binder l'instance du service dans le contexte de l'application au redémarrage de celle-ci et d'utiliser un broadcast reciever pour demander au service de recharger ses données.
 En effet, si on lance l'application, puis on redémarre le téléphone et rouvre l'application, le service existe déjà, mais n'est pas accessible dans le contexte.
 Malheureusement dans l'état actuel des choses, cela fait planter le démarrage du service.
 Par manque de temps, il a été convenu d'abandonner cette solution et de simplement recharger la liste des alertes à chaque contrôle.
@@ -265,7 +261,7 @@ Quelques bugs sont encore présents (discuté ci-dessous) mais dans la globalit�
 
 \subsection{Etat de l'aplication}
 
-L'application semble fonctionnel. Cependant pour des raisons inconnues, Parfois l'application plante lorsque nous la relançons. Nous supposons que c'est dû au service, mais aucunne information n'a été trouvée. Il est aussi parfois nécessaire de supprimer l'application avant de la réinstaller via Android Studio.
+L'application semble fonctionnelle. Cependant pour des raisons inconnues, Parfois l'application plante lorsque nous la relançons. Nous supposons que c'est dû au service, mais aucune information n'a été trouvée. Il est aussi parfois nécessaire de supprimer l'application avant de la réinstaller via Android Studio.
 
 \section{Possibilités d'améliorations}
 
@@ -274,7 +270,7 @@ Bien que Notifium soit fonctionnel dans son état final, l'expérience utilisate
 \subsection{Utilisation de Google Map}
 
 Pour l'instant l'application permet de sélectionner des coordonnées géographiques au travers de trois \textit{EditText}, une pour la longitude, une pour la latitude, l'autre pour le rayon de détection.
-L'amélioration consisterais à placer une carte de la firme Google qui mette à disposition un \textit{Intent} permettant de sélectionner un point sur leur carte.
+L'amélioration consisterait à placer une carte de la firme Google qui met à disposition un \textit{Intent} permettant de sélectionner un point sur leur carte.
 Ceci dans le but que l'utilisateur puisse choisir l'emplacement plus aisément sans devoir rentrer les coordonnées géographiques à la main.
 La mise en place d'une telle interface est un processus assez complexe pour donner à l'utilisateur la possibilité de sélectionner un emplacement sur la carte.
 
@@ -283,23 +279,22 @@ Dans la version actuelle de l'application la fonction de hashage génère des Ov
 Il faudrait alors réimplémenter cette fonction correctement en veillant à ne pas déborder.
 
 \subsection{Edition d'une alerte}
-Pour le moment l'édition d'alerte n'est pas possible, car la mise en place de ce système aurai posé quelques difficultés.
-Pour cela nous aurions utilisé l'activité \textit{AddAlertActivity} dans laquelle nous aurions ajusté l'interface à partir d'une alerte existante.
-Puis il suffirait de supprimer l'alerte précédente et d'ajouter une nouvelle alerte avec les caractéristiques sélectionnées.
+Pour le moment l'édition d'alerte n'est pas possible, car la mise en place de ce système aurait posé quelques difficultés.
+Pour mettre en place l'édition nous aurions dû utiliser l'activité \textit{AddAlertActivity} dans laquelle nous aurions ajusté l'interface à partir d'une alerte existante. Cette activité génère une nouvelle alerte.Il suffirait donc de supprimer l'alerte précédente et d'ajouter la nouvelle alerte avec les caractéristiques sélectionnées.
 Mais par manque de temps cette fonctionnalité a été mise de côté.
 
 \subsection{IFTTT}
 
 IF This Then That est un service API qui permet aux utilisateur de lier des alertes comme détecter le réseau WIFI de la maison des avec événements comme allumer la lampe(domotique) du salon. Le but aurait été d'effectuer une intégration avec ce service pour permettre aux utilisateur de Notifium d'exécuter des services IFTTT à partir de notre application.
-Nous nous serions donc occupé de la partie \textit{IF This Then} de IFTTT qui selon l'alerte effectue une action proposé par ce service.
+Nous nous serions donc occupé de la partie \textit{IF This Then} de IFTTT qui selon l'alerte effectue une action proposée par ce service.
 
 La mise en place de ce service aurait été effectué à l'aide de la bibliothèque Android proposé par IFTTTT \cite{ghifttt}.
 
 \subsection{Synchroniser avec un compte Google}
 
-%todo
+Vu que nous utilisons des fichiers au format JSON pour stocker nos données, nous pourrions utiliser le même principe que les archives de l'application WhatsApp. Nous pourrions archiver ces sauvegardes dans le Google Drive de l'utilisateur. Il serait ainsi possible de conserver les alertes en changeant de téléphone.
 
-\subsection{Recharger uniquement les données nécessaire dans le service (à préciser <--)}
+\subsection{Recharger uniquement les données nécessaire dans le service}
 
 Actuellement, l'application réécrit tout le fichier JSON à chaque modification de la liste d'alertes et le service lit ce fichier à chaque fois qu'il veut réévaluer les alertes.
 
@@ -311,12 +306,12 @@ Nous pourrions aussi modifier l'écriture du fichier JSON pour ne modifier que l
 
 \chapter{Conclusion}
 
-Ce projet a été l'une de nos première occasion de mettre en œuvre nos nouvelles connaissance en développement Android.
+Ce projet a été l'une de nos première occasion de mettre en œuvre nos nouvelles connaissances en développement Android.
 
-Le rythme d'avancement du projet a été exponentielle car au début du projet nos médiocres compétences ne nous permettais pas de développer rapidement mais cela nous a permis d'avoir de plus en plus d'expérience.
+Le rythme d'avancement du projet a été exponentielle car au début du projet nos médiocres compétences ne nous permettaient pas de développer rapidement, mais cela nous a permis d'avoir de plus en plus d'expérience.
 L'expérience acquise nous a rendu de plus en plus productif au fur et à mesure que nos connaissances en développement Android augmentaient et que la méthodologie de la plateforme était assimilée.
 
-Ce projet nous a également permis de découvrir Android Studio, cet environnement de développement proposé par la suite d'IntelliJ IDEA. Nous avons pas mal de peine à prendre nos marques dans ce nouvel IDE ainsi qu'avec Gradle, le système d'automatisation de compilation.
+Ce projet nous a également permis de découvrir Android Studio, cet environnement de développement proposé par la suite d'IntelliJ IDEA. Nous avons eu pas mal de peine à prendre nos marques dans ce nouvel IDE ainsi qu'avec Gradle, le système d'automatisation de compilation.
 
 Travailler sur le service, la sauvegarde et la communication avec l'application nous a énormément appris sur le contexte et le fonctionnement interne d'Android. Nous déplorons le manque de constance sur la méthodologie appliquée entre les différentes API.
 Par ailleurs les procédés à mettre en place nous semblent bancals.
@@ -337,7 +332,7 @@ Diagramme de Gantt réalisé avec le logiciel Gantt Projet\cite{ganttproject} te
 
 \section{UML}
 \label{uml}
-Le diagram de classe suivant a été réalisé avec l'outil Astah Community\cite{astah}
+Le diagramme de classe suivant a été réalisé avec l'outil Astah Community\cite{astah}
 
 \begin{figure}[!ht]
     \centering
@@ -349,7 +344,7 @@ Le diagram de classe suivant a été réalisé avec l'outil Astah Community\cite
 \section{Maquettes}
 \label{maquettes}
 
-Les maquettes suivantes ont été réalisé avec l'outil Pencil\cite{pencil}
+Les maquettes suivantes ont été réalisés avec l'outil Pencil\cite{pencil}
 
 \begin{figure}[!ht]
     \begin{minipage}{0.32\textwidth}
@@ -385,7 +380,7 @@ Les maquettes suivantes ont été réalisé avec l'outil Pencil\cite{pencil}
 
 \section{Captures d'écran de l'application}
 
-Les captures d'écrans ont été effectué sur un téléphone portable Google Pixel 2.
+Les captures d'écrans ont été effectuées sur un téléphone portable Google Pixel 2.
 
 \begin{figure}[!ht]
     \begin{minipage}{0.32\textwidth}
