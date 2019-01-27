@@ -223,7 +223,7 @@ Pour analyser régulièrement les alertes, le service utilise un timer qui décl
 
 Le service doit au préalable créer un channel de notification pour pouvoir lancer par la suite les notifications à l'intérieur de celui-ci. Pour éviter que le service lance une notification à chaque seconde si la ou les conditions restent vraies, on l'ajoute à une liste et la notification n'est pas déclenchée si l'alerte se trouve dans la liste. Cette liste est stockée dans un fichier JSON lorsque le service se ferme et est lu lorsqu'il redémarre.
 
-Le service ne démarre qu'une seule fois la sonnerie, qu'importe le nombre de noficiations et dure 5 secondes.
+Le service ne démarre qu'une seule fois la sonnerie, qu'importe le nombre de notifications et dure 5 secondes.
 
 \newpage
 
@@ -234,7 +234,7 @@ Le choix s'est porté sur la lecture et écriture d'un fichier au format JSON.
 
 Pour la sérialisation / désérialisation, le choix c'est porté sur la bibliothèque Gson.
 Cette bibliothèque n'est pas capable de sérialiser par elle-même les types LocalTime et LocalDate.
-Comme la sauvegarde démarre par la sérialisation de la liste d'alertes, il a fallut changé le contexte de sérialisation depuis l'alerte et, par conséquent, créer nos propres classe pour sérialiser / désérialiser les alertes, les déclencheurs et les conditions.
+Comme la sauvegarde démarre par la sérialisation de la liste d'alertes, il a fallut changé le contexte de sérialisation depuis l'alerte et, par conséquent, créer nos propres classes pour sérialiser / désérialiser les alertes, les déclencheurs et les conditions.
 
 Ainsi l'application va modifier le fichier JSON à chaque modification.
 Le service lui lit les données.
@@ -280,7 +280,7 @@ Il faudrait alors réimplémenter cette fonction correctement en veillant à ne 
 
 \subsection{Edition d'une alerte}
 Pour le moment l'édition d'alerte n'est pas possible, car la mise en place de ce système aurait posé quelques difficultés.
-Pour mettre en place l'édition nous aurions dû utiliser l'activité \textit{AddAlertActivity} dans laquelle nous aurions ajusté l'interface à partir d'une alerte existante. Cette activité génère une nouvelle alerte.Il suffirait donc de supprimer l'alerte précédente et d'ajouter la nouvelle alerte avec les caractéristiques sélectionnées.
+Pour mettre en place l'édition nous aurions dû utiliser l'activité \textit{AddAlertActivity} dans laquelle nous aurions ajusté l'interface à partir d'une alerte existante. Cette activité génère une nouvelle alerte. Il suffirait donc de supprimer l'alerte précédente et d'ajouter la nouvelle alerte avec les caractéristiques sélectionnées.
 Mais par manque de temps cette fonctionnalité a été mise de côté.
 
 \subsection{IFTTT}
@@ -298,7 +298,7 @@ Vu que nous utilisons des fichiers au format JSON pour stocker nos données, nou
 
 Actuellement, l'application réécrit tout le fichier JSON à chaque modification de la liste d'alertes et le service lit ce fichier à chaque fois qu'il veut réévaluer les alertes.
 
-Il serait bien de mettre en place un broadcast reciever dans l'application qui binde le service et lui transmet uniquement les données modifiées de la liste d'alertes.
+Il serait bien de mettre en place un broadcast reciever dans l'application qui bind le service et lui transmet uniquement les données modifiées de la liste d'alertes.
 
 Nous pourrions par la même occasion diminuer le nombre d'écritures et de lectures du fichier de sauvegarde. Nous pourrions centraliser sa gestion dans le service pour éviter que le fichier soit lu et écrit en même temps.
 
