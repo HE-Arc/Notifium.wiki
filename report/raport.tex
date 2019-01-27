@@ -29,7 +29,7 @@
 
 \setlength{\parindent}{0em}
 \setlength{\parskip}{1em}
-\setlength{\headheight}{20pt}
+\setlength{\headheight}{25pt}
 \renewcommand{\baselinestretch}{1.2}
 
 \title{Notifium}
@@ -60,11 +60,11 @@
 \newpage
 
 \chapter{Introduction}
+
 L'application mobile a été développée au sein du cours d'applications Android.
 L'objectif de cette application est de gérer nos différentes alertes.
 Elles peuvent s'activer en fonction de différents types de conditions (date, heure, géolocalisation, batterie, etc.).
 L'idée, à termes, est de regroupé tous les déclencheurs possibles pour un smartphone dans cette application, mais seulement quelques-uns sont implémentés dans cette application.
-
 
 \chapter{Analyse de besoins}
 
@@ -77,7 +77,6 @@ L'application devait comprendre au moins deux des quatre points suivants :
 \end{itemize}
 
 La persistance des données et l'utilisation d'au moins deux capteurs (GPS, niveau de batterie) ont été sélectionnés.
-
 
 \section{Exigences fonctionnelles}
 
@@ -110,7 +109,7 @@ Les interactions sont intuitives, nous utilisons des parties du Material Design 
 Afin de débuter le projet dans les meilleurs conditions possible, nous avons réaliser un diagramme Gantt listant toutes les tâches à réaliser et attribuées aux membres du groupe.
 Il se trouve dans les annexes \autoref{planification}.
 
-\section{Architecture logiciel}
+\section{Architecture logicielle}
 
 La partie logique des alertes étant assez complexe, nous l'avons pré-designé dans un UML. Il se trouve dans les annexes \autoref{uml}.
 
@@ -125,7 +124,7 @@ Chacun de ses piliers était initialement indépendant et ceux-ci ont été mis 
 
 \section{Partie métier}
 
-Segan s'est occupé de la partie métier en implémentant les alerts avec leurs différents types de conditions ainsi que la présentation de celle-ci avec une liste pouvant être filtrée.
+Segan s'est occupé de la partie métier en implémentant les alertes avec leurs différents types de conditions ainsi que la présentation de celle-ci avec une liste pouvant être filtrée.
 
 Afin de faciliter la gestion des conditions, l'implémentation d'une interface était nécessaire car les conditions n'ont pas nécessairement de lien entre elles.
 Cependant elles doivent toutes implémenter la méthode
@@ -285,11 +284,11 @@ La mise en place de ce service aurait été effectué à l'aide de la bibliothè
 
 \subsection{Synchroniser avec un compte Google}
 
-
-
-
+%todo
 
 \subsection{Recharger uniquement les données nécessaire dans le service (à préciser <--)}
+
+%todo
 
 \chapter{Conclusion}
 
@@ -310,7 +309,7 @@ Par ailleurs les procédés à mettre en place me semblent bancals.
 \section{Planification initiale}
 \label{planification}
 
-Diagrame de Gannt réalisé avec le logiciel Gantt Projet\cite{ganttproject}
+Diagramme de Gantt réalisé avec le logiciel Gantt Projet\cite{ganttproject} tel que prévu initialement.
 
 \begin{figure}[!ht]
     \centering
