@@ -17,7 +17,7 @@
 \inputencoding{utf8}
 % \graphicspath{ {..} }
 
-\setcounter{tocdepth}{1}
+% \setcounter{tocdepth}{1}
 
 \pagestyle{fancy}
 
@@ -125,6 +125,9 @@ Chacun de ses piliers était initialement indépendant et ceux-ci ont été mis 
 \section{Partie métier}
 
 Segan s'est occupé de la partie métier en implémentant les alertes avec leurs différents types de conditions ainsi que la présentation de celle-ci avec une liste pouvant être filtrée.
+Les alertes possèdent des triggers et ceux-ci possèdent des conditions.
+En suivant une telle logique il est alors possible d'avoir plusieurs façon de déclencher une même alerte.
+Les triggers effectue un "OR" entre eux, quant aux conditions elles effectuent un "AND" entre elles.
 
 Afin de faciliter la gestion des conditions, l'implémentation d'une interface était nécessaire car les conditions n'ont pas nécessairement de lien entre elles.
 Cependant elles doivent toutes implémenter la méthode
@@ -169,7 +172,7 @@ Pour chacune de ces options, une interface correspondante dû être développée
 
 \subsection{Dynamisme}
 
-Pour cela une interface dynamique était nécessaire afin de ne pas noyer l'utilisateur parmi les options de création.
+Pour l'ajout d'alerte une interface dynamique était nécessaire afin de ne pas noyer l'utilisateur parmi les options de création.
 Il fallait une interface qui puisse s'adapter en fonction des options sélectionnés.
 Pour se faires nous avons jouer sur la visibilité des \textit{LinearLayout}s.
 
@@ -216,7 +219,7 @@ Fabien s'est occupé de la partie arrière de l'application, le service tournant
 
 L'implémentation d'un programme qui tourne en tâche de fonds sans instance de l'application a grandement changé au fil des API sans conserver de rétro-compatibilité. Cela signifie que l'implémentation pour l'API 23, n'a plus rien à voir dans l'API 26. Dans l'API 28, La plupart des développeurs restent sur le principe d'utiliser un service qui tourne en arrière-plan, alors que l'approche souhaitée dans l'API 28 est de créer deux applications autonomes dont une qui tourne en tâche de fond.
 
-N'ayant aucune connaissance en la matière, nous avons suivi ce que faisaient les développeurs en ligne. Nous sommes donc resté sur un service qui tourne en arrière-plan. 
+N'ayant aucune connaissance en la matière, nous avons suivi ce que faisaient les développeurs en ligne. Nous sommes donc resté sur un service qui tourne en arrière-plan.
 
 Cependant, comme le service n'a plus vocation à tourner sans l'application. Nous ne pouvons plus interrompre la fermeture du service, lors de la fermeture de l'application. Nous avons donc mis en place un broadcast reciever lancé à la fermeture du service pour le redémarrer. Il est aussi utilisé pour démarrer le service au démarrage de l'application.
 
@@ -268,12 +271,12 @@ L'application semble fonctionnel. Cependant pour des raisons inconnues, Parfois 
 
 Bien que Notifium soit fonctionnel dans son état final, l'expérience utilisateur reste médiocre dans sa globalité car l'application manque de certaines fonctionnalités, celles-ci sont citées ci-dessous.
 
-\subsection{Utilisation de google map}
+\subsection{Utilisation de Google Map}
 
-Pour l'instant l'application permet de sélectionner des coordonnées géographiques au travers de trois textbox, une pour la longitude, une pour la latitude, l'autre pour le rayon de détection.
-L'amélioration consisterais à placer une carte de la firme Google qui mettent à disposition un \textit{Intent} qui permet de sélectionné un point sur leurs cartes.
-Ceci dans le but que l'utilisateur puisse choisir l'emplacement plus aisément sans devoir savoir la coordonnées géographiques.
-La mise en place d'une telle interface est un processus assez complexe pour donner à l'utilisateur également la possibilité de placer des marqueurs sur la carte.
+Pour l'instant l'application permet de sélectionner des coordonnées géographiques au travers de trois \textit{EditText}, une pour la longitude, une pour la latitude, l'autre pour le rayon de détection.
+L'amélioration consisterais à placer une carte de la firme Google qui mette à disposition un \textit{Intent} permettant de sélectionner un point sur leur carte.
+Ceci dans le but que l'utilisateur puisse choisir l'emplacement plus aisément sans devoir rentrer les coordonnées géographiques à la main.
+La mise en place d'une telle interface est un processus assez complexe pour donner à l'utilisateur la possibilité de sélectionner un emplacement sur la carte.
 
 \subsection{Correction de la fonction de hashage}
 Dans la version actuelle de l'application la fonction de hashage génère des OverFlowException.
@@ -283,7 +286,7 @@ Il faudrait alors réimplémenter cette fonction correctement en veillant à ne 
 Pour le moment l'édition d'alerte n'est pas possible, car la mise en place de ce système aurai posé quelques difficultés.
 Pour cela nous aurions utilisé l'activité \textit{AddAlertActivity} dans laquelle nous aurions ajusté l'interface à partir d'une alerte existante.
 Puis il suffirait de supprimer l'alerte précédente et d'ajouter une nouvelle alerte avec les caractéristiques sélectionnées.
-Mais par maque de temps cette fonctionnalités a été mise de côté.
+Mais par manque de temps cette fonctionnalité a été mise de côté.
 
 \subsection{IFTTT}
 
@@ -302,7 +305,7 @@ Actuellement, l'application réécrit tout le fichier JSON à chaque modificatio
 
 Il serait bien de mettre en place un broadcast reciever dans l'application qui binde le service et lui transmet uniquement les données modifiées de la liste d'alertes.
 
-Nous pourrions par la même occasion diminuer le nombre d'écritures et de lectures du fichier de sauvegarde. Nous pourrions centraliser sa gestion dans le service pour éviter que le fichier soit lu et écrit en même temps. 
+Nous pourrions par la même occasion diminuer le nombre d'écritures et de lectures du fichier de sauvegarde. Nous pourrions centraliser sa gestion dans le service pour éviter que le fichier soit lu et écrit en même temps.
 
 Nous pourrions aussi modifier l'écriture du fichier JSON pour ne modifier que le JsonObject concerné au lieu de toucher à toute la structure.
 
