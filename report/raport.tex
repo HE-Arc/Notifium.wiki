@@ -124,7 +124,7 @@ Chacun de ses piliers était initialement indépendant, ceux-ci ont été mis en
 
 \section{Partie métier}
 
-Segan s'est occupé de la partie métier en implémentant les alertes avec leurs différents types de conditions ainsi que la présentation de celle-ci avec une liste pouvant être filtrée. 
+Segan s'est occupé de la partie métier en implémentant les alertes avec leurs différents types de conditions ainsi que la présentation de celle-ci avec une liste pouvant être filtrée.
 Les alertes possèdent des triggers et ceux-ci possèdent des conditions.
 En suivant une telle logique il est alors possible d'avoir plusieurs façon de déclencher une même alerte.
 Les triggers effectue un "OR" entre eux, quant aux conditions elles effectuent un "AND" entre elles.
@@ -185,7 +185,7 @@ Pour chacune de ces options, une interface correspondante dû être développée
 
 \subsection{Dynamisme}
 
-Pour cela une interface dynamique était nécessaire afin de ne pas noyer l'utilisateur parmi les options de création.
+Pour l'ajout d'alerte une interface dynamique était nécessaire afin de ne pas noyer l'utilisateur parmi les options de création.
 Il fallait une interface qui puisse s'adapter en fonction des options sélectionnés.
 Pour se faires nous avons jouer sur la visibilité des \textit{LinearLayout}s.
 
@@ -274,12 +274,12 @@ Quelques bugs sont encore présents (discuté ci-dessous) mais dans la globalit�
 
 Bien que Notifium soit fonctionnel dans son état final, l'expérience utilisateur reste médiocre dans sa globalité car l'application manque de certaines fonctionnalités, celles-ci sont citées ci-dessous.
 
-\subsection{Utilisation de google map}
+\subsection{Utilisation de Google Map}
 
-Pour l'instant l'application permet de sélectionner des coordonnées géographiques au travers de trois textbox, une pour la longitude, une pour la latitude, l'autre pour le rayon de détection.
+Pour l'instant l'application permet de sélectionner des coordonnées géographiques au travers de trois \textit{EditText}, une pour la longitude, une pour la latitude, l'autre pour le rayon de détection.
 L'amélioration consisterais à placer une carte de la firme Google qui mette à disposition un \textit{Intent} permettant de sélectionner un point sur leur carte.
 Ceci dans le but que l'utilisateur puisse choisir l'emplacement plus aisément sans devoir rentrer les coordonnées géographiques à la main.
-La mise en place d'une telle interface est un processus assez complexe pour donner à l'utilisateur également la possibilité de placer des marqueurs sur la carte.
+La mise en place d'une telle interface est un processus assez complexe pour donner à l'utilisateur la possibilité de sélectionner un emplacement sur la carte.
 
 \subsection{Correction de la fonction de hashage}
 Dans la version actuelle de l'application la fonction de hashage génère des OverFlowException.
@@ -289,7 +289,7 @@ Il faudrait alors réimplémenter cette fonction correctement en veillant à ne 
 Pour le moment l'édition d'alerte n'est pas possible, car la mise en place de ce système aurai posé quelques difficultés.
 Pour cela nous aurions utilisé l'activité \textit{AddAlertActivity} dans laquelle nous aurions ajusté l'interface à partir d'une alerte existante.
 Puis il suffirait de supprimer l'alerte précédente et d'ajouter une nouvelle alerte avec les caractéristiques sélectionnées.
-Mais par maque de temps cette fonctionnalité a été mise de côté.
+Mais par manque de temps cette fonctionnalité a été mise de côté.
 
 \subsection{IFTTT}
 
