@@ -228,20 +228,19 @@ L'utilisation du design pattern \textit{Builder} aurai pu être utile.
 
 \section{Service}
 
-Fabien s'est occupé de la partie arrière de l'application, le service tournant en arrière-plan veillant à évaluer de manière régulière les différentes alertes et de les déclencher si nécessaire.
+Fabien s'est occupé de la partie arrière de l'application, le service tournant en arrière-plan veille à évaluer de manière régulière les différentes alertes et de les déclencher si nécessaire.
 
-Dans l'API 28, il y a deux approches pour obtenir un programme qui tourne en tâche de fond.
-Il est possible de créer une seconde application qui tourne en fond.
-Cela impliquerait de mettre en place une base de données aux quelles les deux applications auraient accès.
-Cette solution semblait un peu lourde.
-La seconde solution qui a été choisie était de créer un service, associé à un broadcast reciever.
-Le broadcast reciever est en charge de démarrer le service à chaque fois qu'Android ferme l'application ou que le téléphone redémarre.
+L'implémentation d'un programme qui tourne en tâche de fonds sans instance de l'application a grandement changé au fil des API sans conserver de rétro-compatibilité. Cela signifie que l'implémentation pour l'API 23, n'a plus rien à voir dans l'API 26. Dans l'API 28, La plupart des développeurs restent sur le principe d'utiliser un service qui tourne en arrière-plan, alors que l'approche souhaitée dans l'API 28 est de créer deux applications autonomes dont une qui tourne en tâche de fond.
 
-Le service crée d'abord un channel de notification qui lui permettra d'envoyer des notifications et crée un timer qui, à chaque seconde, recontrôle la liste des alertes. Si une alerte est évaluée à vrai, le service lance une notification dans le channel et démarre la sonnerie.
+N'ayant aucune connaissance en la matière, nous avons suivi ce que faisaient les développeurs en ligne. Nous sommes donc resté sur un service qui tourne en arrière-plan. 
 
-Un petit système a été mis en place pour éviter que l'alerte renvoie constamment une notification.
-La première fois que l'alerte est déclenchée, on l'ajoute à une liste.
-Comme ça, si on est toujours dans la zone géolocalisée ou à la même heure et même minute, lorsqu'on réévalue la condition on ne lance pas de notification si elle est toujours valide.
+Cependant, comme le service n'a plus vocation à tourner sans l'application. Nous ne pouvons plus interrompre la fermeture du service, lors de la fermeture de l'application. Nous avons donc mis en place un broadcast reciever lancé à la fermeture du service pour le redémarrer. Il est aussi utilisé pour démarrer le service au démarrage de l'application.
+
+Pour analyser régulièrement les alertes, le service utilise un timer qui déclenche un TimerTask, tâche accomplie lors du tic du timer. Le service va ainsi déclencher cette tâche chaque seconde. Il va boucler sur la liste des alertes et les évaluer. Si elles sont vraies, il lance une notification correspondante et la sonnerie.
+
+Le service doit au préalable un channel de notification pour ensuite lancer les notifications à l'intérieur de celui-ci. Pour éviter que le service lance une notification à chaque seconde dans si la ou les conditions restent vraies, on l'ajoute à une liste et la notification n'est pas déclenchée si l'alerte se trouve dans la liste.
+
+Le service ne démarre qu'une seule fois la sonnerie, qu'importe le nombre de noficiations et dure 5 secondes.
 
 \newpage
 
@@ -252,13 +251,12 @@ Le choix s'est porté sur la lecture et écriture d'un fichier au format JSON.
 
 Pour la sérialisation / désérialisation, le choix c'est porté sur la bibliothèque Gson.
 Cette bibliothèque n'est pas capable de sérialiser par elle même les types LocalTime et LocalDate.
-Comme la sauvegarde par d'une alerte, il a fallut changé le contexte de sérialisation depuis l'alerte et, par conséquent, créer nos propres classe pour sérialiser / désérialiser les alertes, les déclencheurs et les conditions.
+Comme la sauvegarde démarre par la sérialisation de la liste d'alertes, il a fallut changé le contexte de sérialisation depuis l'alerte et, par conséquent, créer nos propres classe pour sérialiser / désérialiser les alertes, les déclencheurs et les conditions.
 
 Ainsi l'application va modifier le fichier JSON à chaque modification.
 Le service lui lit les données.
-Pour recharger les données après modification, il a été envisagé de binder le service dans le contexte de l'application au redémarrage de celle-ci et d'utiliser un broadcast reciever pour demander au service de recharger ses données.
+Pour recharger les données après modification, il a été envisagé de binder l'isntance du service dans le contexte de l'application au redémarrage de celle-ci et d'utiliser un broadcast reciever pour demander au service de recharger ses données.
 En effet, si on lance l'application, puis on redémarre le téléphone et rouvre l'application, le service existe déjà, mais n'est pas accessible dans le contexte.
-Il faudrait récupérer une référence du service dans l'application.
 Malheureusement dans l'état actuel des choses, cela fait planter le démarrage du service.
 Par manque de temps, il a été convenu d'abandonner cette solution et de simplement recharger la liste des alertes à chaque contrôle.
 Ainsi l'application et le service fonctionne indépendamment l'un de l'autre.
@@ -269,6 +267,10 @@ Ainsi l'application et le service fonctionne indépendamment l'un de l'autre.
 
 L'application permet actuellement de créer des alertes et de les déclencher selon les critères proposés initialement.
 Quelques bugs sont encore présents (discuté ci-dessous) mais dans la globalité les fonctionnalités principales sont présentes.
+
+\subsection{Etat de l'aplication}
+
+L'application semble fonctionnel. Cependant pour des raisons inconnues, Parfois l'application plante lorsque nous la relançons. Nous supposons que c'est dû au service, mais aucunne information n'a été trouvée. Il est aussi parfois nécessaire de supprimer l'application avant de la réinstaller via Android Studio.
 
 \section{Possibilités d'améliorations}
 
@@ -304,7 +306,13 @@ Donner la possibilité à un utilisateur de pouvoir synchroniser Notifium avec s
 
 \subsection{Recharger uniquement les données nécessaires dans le service (à préciser <--)}
 
-%todo
+Actuellement, l'application réécrit tout le fichier JSON à chaque modification de la liste d'alertes et le service lit ce fichier à chaque fois qu'il veut réévaluer les alertes.
+
+Il serait bien de mettre en place un broadcast reciever dans l'application qui binde le service et lui transmet uniquement les données modifiées de la liste d'alertes.
+
+Nous pourrions par la même occasion diminuer le nombre d'écritures et de lectures du fichier de sauvegarde. Nous pourrions centraliser sa gestion dans le service pour éviter que le fichier soit lu et écrit en même temps. 
+
+Nous pourrions aussi modifier l'écriture du fichier JSON pour ne modifier que le JsonObject concerné au lieu de toucher à toute la structure.
 
 \chapter{Conclusion}
 
@@ -316,6 +324,7 @@ L'acquisition d'expérience en développement Android et la productivité ont su
 Ce projet nous a également permis de découvrir Android Studio, l'environnement de développement proposé par la suite d'IntelliJ IDEA. Nous avons pas eu quelques difficultés à prendre nos marques dans ce nouvel IDE ainsi qu'avec Gradle, le système d'automatisation de compilation.
 
 Travailler sur le service, la sauvegarde et la communication avec l'application nous a énormément appris sur le contexte et le fonctionnement interne d'Android. Nous déplorons le manque de constance sur la méthodologie appliquée entre les différentes API.
+Par ailleurs les procédés à mettre en place nous semblent bancals.
 
 \chapter{Annexes}
 
