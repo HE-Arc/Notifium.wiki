@@ -66,7 +66,7 @@ L'objectif de cette application est de gérer nos différentes alertes.
 Elles peuvent s'activer en fonction de différents types de conditions (date, heure, géolocalisation, batterie, etc.).
 L'idée, à termes, est de regroupé tous les déclencheurs possibles pour un smartphone dans cette application, mais seulement quelques-uns sont implémentés dans cette application.
 
-\chapter{Analyse des besoins}
+\chapter{Analyse de besoins}
 
 L'application devait comprendre au moins deux des quatre points suivants :
 \begin{itemize}
@@ -80,7 +80,7 @@ La persistance des données et l'utilisation d'au moins deux capteurs (GPS, nive
 
 \section{Exigences fonctionnelles}
 
-Le cœur de l'application étant les alertes, nous nous devions d'avoir une gestion simple pour pouvoir les maintenir.
+Le cœur de l'application étant les alertes, nous nous devons d'avoir une gestion simple pour pouvoir les maintenir.
 
 Les alertes pourront se déclencher selon les critères suivant :
 \begin{itemize}
@@ -91,7 +91,7 @@ Les alertes pourront se déclencher selon les critères suivant :
 
 Nous avons traités le critère du temps de différentes manières.
 Cela peut être un moment unique ou périodique.
-C'est-à-dire qu'il est possible de définir une alerte qui va se répéter selon les jours de la semaine, du mois, de l'année ou tous les N jours.
+C'est-à-dire qu'il est possible de définir une alerte qui va se répéter selon les jours de la semaine, du mois, de l'année ou tout les N jours.
 
 \section{Exigences non-fonctionnelles}
 \subsection{Codage}
@@ -106,12 +106,12 @@ Les interactions sont intuitives, nous utilisons des parties du Material Design 
 
 \section{Planification}
 
-Afin de débuter le projet dans les meilleures conditions possible, nous avons réalisé un diagramme Gantt listant toutes les tâches à réaliser et attribué celles-ci aux membres du groupe.
+Afin de débuter le projet dans les meilleurs conditions possible, nous avons réalisé un diagramme Gantt listant toutes les tâches à réaliser et attribuées aux membres du groupe.
 Il se trouve dans les annexes \autoref{planification}.
 
 \section{Architecture logicielle}
 
-La partie logique des alertes étant assez complexe, nous l'avons pré-designé au travers d'un diagramme UML. Il se trouve dans les annexes \autoref{uml}.
+La partie logique des alertes étant assez complexe, nous l'avons pré-designé dans un UML. Il se trouve dans les annexes \autoref{uml}.
 
 \subsection{Maquettes}
 
@@ -120,44 +120,28 @@ Afin d'avoir tous une même idée général de l'aspect visuel du projet nous av
 \chapter{Développement et réalisation}
 
 Lors du développement, chacun s'est vu attribué un ensemble de tâche définissant un pilier de l'application.
-Chacun de ses piliers était initialement indépendant, ceux-ci ont été mis en relation lors du premier déploiement sur un périphérique réel.
+Chacun de ses piliers était initialement indépendant et ceux-ci ont été mis en relation lors du premier déploiement sur un périphérique réel.
 
 \section{Partie métier}
 
-Segan s'est occupé de la partie métier en implémentant les alertes avec leurs différents types de conditions ainsi que la présentation de celle-ci avec une liste pouvant être filtrée. 
-Les alertes possèdent des triggers et ceux-ci possèdent des conditions.
-En suivant une telle logique il est alors possible d'avoir plusieurs façon de déclencher une même alerte.
-Les triggers effectue un "OR" entre eux, quant aux conditions elles effectuent un "AND" entre elles.
+Segan s'est occupé de la partie métier en implémentant les alertes avec leurs différents types de conditions ainsi que la présentation de celle-ci avec une liste pouvant être filtrée.
 
+Afin de faciliter la gestion des conditions, l'implémentation d'une interface était nécessaire car les conditions n'ont pas nécessairement de lien entre elles.
 Cependant elles doivent toutes implémenter la méthode
 \begin{lstlisting}[language=java]
 public bool evaluate() {}
 \end{lstlisting}
-Celle-ci va premièrement vérifier que l'alerte est active puis évaluer chaque déclencheur qui évaluera à son tour chacunes des conditions qu'il contient d'une manière spécifique à la condition en fonction de son type.
+Celle-ci va évaluer la condition d'une manière spécifique à la condition en fonction de son type.
 
-
+Les alertes possèdent des triggers et ceux-ci possèdent des conditions.
+En suivant une telle logique il est alors possible d'avoir plusieurs façon de déclencher une même alerte.
+Les triggers effectue un "OR" entre eux, quant aux conditions elles effectuent un "AND" entre elles.
 
 Initialement les alertes devaient se différencier par leur hashcode.
 Celui-ci est obtenu en combinant ceux des déclencheurs qui eux-mêmes génèrent le leur avec ceux des conditions.
 Cependant nous avons découvert que la fonction retournant cette fameuse valeur subit des débordements et provoque des OverFlowException.
 Ceci fausse donc la récupération et même l'insertion des alertes dans certains cas.
 Afin de contourner cela nous utilisons uniquement le nom des alertes.
-
-\subsection{AlertStorage}
-
-AlertStorage est un singleton fournissant des méthodes qui permettent de gérer les alertes plus aisément ainsi que d'appliquer un filtre sur celles-ci lorsqu'on souhaite les récupérer. Par son statut d'instance unique, cette liste camouflée permet de stocker les alertes à un seul endroit, évitant ainsi les doublons et incohérences possibles si le service en arrière-plan et Notifium devaient chacun gérer des alertes à leur manière et se synchroniser.
-
-\subsection{Déclencheur}
-Un déclencheur est une wrapper autour d'une liste de condition. Lorsque celui-ci est évalué il va parcourir l'entierté des conditions dont il est consistué en effectuant un ET logique entre elles puis renverra la valeur booléene résultante.
-
-\subsection{Condition}
-Notifium possède de nombreuses conditions pour déclencher les alertes, cependant celles-ci peuvent majoritairement être regroupées en trois catégories soit
-\begin{itemize}
-	\item Temporelle
-	\item Positionelle
-	\item Batterie
-\end{itemize}
-Chacune des conditions possède en attribut sa catégorie pour qu'AlertStorage puisse par la suite filtrer les alertes en fonction de critères sur le type d'alertes. Afin de faciliter la gestion des conditions, l'implémentation d'une interface était nécessaire car les conditions n'ont pas nécessairement de lien entre elles.
 
 \newpage
 
@@ -261,6 +245,14 @@ Malheureusement dans l'état actuel des choses, cela fait planter le démarrage 
 Par manque de temps, il a été convenu d'abandonner cette solution et de simplement recharger la liste des alertes à chaque contrôle.
 Ainsi l'application et le service fonctionne indépendamment l'un de l'autre.
 
+\section{Permissions}
+
+Pour pouvoir effectuer certaines actions, notre application à besoin d'autorisations du système d'exploitation. Le système d'exploitation peut donner certaines de ces autorisations par lui-même comme autoriser de démarrer le service au BOOT du téléphone. Mais pour d'autres autorisations, comme la géolocalisation, il y a besoin de l'accord de l'utilisateur.
+
+Nous avons décidés de demander l'accord de l'utilisateur au démarrage de l'application. Nous voulions éviter que l'utilisateur utilise partiellement l'application. Cela aurait demandé de gros traitements dans la gestion des conditions. 
+
+Au démarrage de l'application, si l'utilisateur refuse de donner son  accord, nous arrêtons simplement l'application.
+
 \chapter{Bilan}
 
 \section{État final du projet}
@@ -279,8 +271,8 @@ Bien que Notifium soit fonctionnel dans son état final, l'expérience utilisate
 \subsection{Utilisation de google map}
 
 Pour l'instant l'application permet de sélectionner des coordonnées géographiques au travers de trois textbox, une pour la longitude, une pour la latitude, l'autre pour le rayon de détection.
-L'amélioration consisterais à placer une carte de la firme Google qui mette à disposition un \textit{Intent} permettant de sélectionner un point sur leur carte.
-Ceci dans le but que l'utilisateur puisse choisir l'emplacement plus aisément sans devoir rentrer les coordonnées géographiques à la main.
+L'amélioration consisterais à placer une carte de la firme Google qui mettent à disposition un \textit{Intent} qui permet de sélectionné un point sur leurs cartes.
+Ceci dans le but que l'utilisateur puisse choisir l'emplacement plus aisément sans devoir savoir la coordonnées géographiques.
 La mise en place d'une telle interface est un processus assez complexe pour donner à l'utilisateur également la possibilité de placer des marqueurs sur la carte.
 
 \subsection{Correction de la fonction de hashage}
@@ -291,20 +283,20 @@ Il faudrait alors réimplémenter cette fonction correctement en veillant à ne 
 Pour le moment l'édition d'alerte n'est pas possible, car la mise en place de ce système aurai posé quelques difficultés.
 Pour cela nous aurions utilisé l'activité \textit{AddAlertActivity} dans laquelle nous aurions ajusté l'interface à partir d'une alerte existante.
 Puis il suffirait de supprimer l'alerte précédente et d'ajouter une nouvelle alerte avec les caractéristiques sélectionnées.
-Mais par maque de temps cette fonctionnalité a été mise de côté.
+Mais par maque de temps cette fonctionnalités a été mise de côté.
 
 \subsection{IFTTT}
 
-IF This Then That est un service API qui permet aux utilisateur de créer automatisations, le but aurait été d'effectuer une intégration avec ce service pour permettre aux utilisateur de Notifium d'exécuter des services IFTTT à partir de notre application.
+IF This Then That est un service API qui permet aux utilisateur de lier des alertes comme détecter le réseau WIFI de la maison des avec événements comme allumer la lampe(domotique) du salon. Le but aurait été d'effectuer une intégration avec ce service pour permettre aux utilisateur de Notifium d'exécuter des services IFTTT à partir de notre application.
 Nous nous serions donc occupé de la partie \textit{IF This Then} de IFTTT qui selon l'alerte effectue une action proposé par ce service.
 
 La mise en place de ce service aurait été effectué à l'aide de la bibliothèque Android proposé par IFTTTT \cite{ghifttt}.
 
 \subsection{Synchroniser avec un compte Google}
 
-Donner la possibilité à un utilisateur de pouvoir synchroniser Notifium avec son agenda Google par exemple aurait été une amélioration bienvenue, cependant la mise en place de la communication avec les services proposées par Google et la récupération des clefs d'API est un processus complexe et relativement long si l'on souhaite garder une forte cohésion entre les données.
+%todo
 
-\subsection{Recharger uniquement les données nécessaires dans le service (à préciser <--)}
+\subsection{Recharger uniquement les données nécessaire dans le service (à préciser <--)}
 
 Actuellement, l'application réécrit tout le fichier JSON à chaque modification de la liste d'alertes et le service lit ce fichier à chaque fois qu'il veut réévaluer les alertes.
 
@@ -316,12 +308,12 @@ Nous pourrions aussi modifier l'écriture du fichier JSON pour ne modifier que l
 
 \chapter{Conclusion}
 
-Ce projet a été l'une de nos premières occasions de mettre en œuvre nos nouvelles connaissance en développement Android.
+Ce projet a été l'une de nos première occasion de mettre en œuvre nos nouvelles connaissance en développement Android.
 
-Le rythme d'avancement du projet a été exponentielle car au début du projet nos médiocres compétences ne nous permettaient pas de développer rapidement mais cela nous a permis d'avoir de plus en plus d'expérience.
-L'acquisition d'expérience en développement Android et la productivité ont suivi une courbe similaire à force que la méthodologie de la plateforme était assimilée.
+Le rythme d'avancement du projet a été exponentielle car au début du projet nos médiocres compétences ne nous permettais pas de développer rapidement mais cela nous a permis d'avoir de plus en plus d'expérience.
+L'expérience acquise nous a rendu de plus en plus productif au fur et à mesure que nos connaissances en développement Android augmentaient et que la méthodologie de la plateforme était assimilée.
 
-Ce projet nous a également permis de découvrir Android Studio, l'environnement de développement proposé par la suite d'IntelliJ IDEA. Nous avons pas eu quelques difficultés à prendre nos marques dans ce nouvel IDE ainsi qu'avec Gradle, le système d'automatisation de compilation.
+Ce projet nous a également permis de découvrir Android Studio, cet environnement de développement proposé par la suite d'IntelliJ IDEA. Nous avons pas mal de peine à prendre nos marques dans ce nouvel IDE ainsi qu'avec Gradle, le système d'automatisation de compilation.
 
 Travailler sur le service, la sauvegarde et la communication avec l'application nous a énormément appris sur le contexte et le fonctionnement interne d'Android. Nous déplorons le manque de constance sur la méthodologie appliquée entre les différentes API.
 Par ailleurs les procédés à mettre en place nous semblent bancals.
