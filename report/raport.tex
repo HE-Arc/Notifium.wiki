@@ -11,9 +11,11 @@
 \usepackage{fancyhdr}
 \usepackage{lastpage}
 \usepackage{hyperref}
+\usepackage{lscape}
+\usepackage{minitoc}
 
 \inputencoding{utf8}
-\graphicspath{ {..} }
+% \graphicspath{ {..} }
 
 \setcounter{tocdepth}{1}
 
@@ -25,7 +27,7 @@
 \lfoot{\leftmark}
 \rfoot{Page \thepage}
 
-\setlength{\parindent}{2em}
+\setlength{\parindent}{0em}
 \setlength{\parskip}{1em}
 \setlength{\headheight}{20pt}
 \renewcommand{\baselinestretch}{1.2}
@@ -34,33 +36,35 @@
 \author{Raphaël Margueron / Fabien Mottier / Segan Salomon}
 
 \begin{document}
+\dominitoc
+
 
 \begin{titlepage}
     \vspace*{\fill}
     \begin{center}
         \Huge\textbf{Notifium}\\[2cm]
-        \Large\textbf{Rapport}\\[1.5cm]
+        \Large\textbf{Rapport}\\[8cm]
     \end{center}
 
     \large{\href{https://www.he-arc.ch/}{Haute-École Arc}}\\
-    \large{Cadre : }\\
-    \large{Auteur : Raphaël Margueron / Fabien Mottier / Segan Salomon}\\
-    \large{Responsable : Aïcha Rissoti}\\
+    \large{Cadre : 3255.1 Développement mobile}\\
+    \large{Étudiants : Raphaël Margueron / Fabien Mottier / Segan Salomon}\\
+    \large{Professeur : Aïcha Rizzotti}\\
 
     \vspace*{\fill}
 \end{titlepage}
 
 \begin{document}
 
-\chapter*{Introduction}
+\tableofcontents
+\newpage
+
+\chapter{Introduction}
 L'application mobile a été développée au sein du cours d'applications Android.
 L'objectif de cette application est de gérer nos différentes alertes.
 Elles peuvent s'activer en fonction de différents types de conditions (date, heure, géolocalisation, batterie, etc.).
 L'idée, à termes, est de regroupé tous les déclencheurs possibles pour un smartphone dans cette application, mais seulement quelques-uns sont implémentés dans cette application.
 
-\newpage
-\tableofcontents
-\newpage
 
 \chapter{Analyse de besoins}
 
@@ -101,28 +105,18 @@ Les interactions sont intuitives, nous utilisons des parties du Material Design 
 
 \chapter{Conception}
 
+\section{Planification}
+
+Afin de débuter le projet dans les meilleurs conditions possible, nous avons réaliser un diagramme Gantt listant toutes les tâches à réaliser et attribuées aux membres du groupe.
+Il se trouve dans les annexes \autoref{planification}.
+
 \section{Architecture logiciel}
 
-La partie logique des alertes étant assez complexe, nous l'avons pré-designé dans un UML.
+La partie logique des alertes étant assez complexe, nous l'avons pré-designé dans un UML. Il se trouve dans les annexes \autoref{uml}.
 
 \subsection{Maquettes}
 
-Afin d'avoir tous une même idée général de l'aspect visuel du projet nous avons créé quelques maquettes.
-
-\begin{figure}[!ht]
-    \begin{minipage}{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{}
-        \caption{}
-        \label{}
-    \end{minipage}\hfill
-    \begin{minipage}{0.49\textwidth}
-        \centering
-        \includegraphics[width=\textwidth]{}
-        \caption{}
-        \label{}
-    \end{minipage}
-\end{figure}
+Afin d'avoir tous une même idée général de l'aspect visuel du projet nous avons créé quelques maquettes, vous les trouverez dans les annexes \autoref{maquettes}.
 
 \chapter{Développement et réalisation}
 
@@ -299,26 +293,159 @@ La mise en place de ce service aurait été effectué à l'aide de la bibliothè
 
 \chapter{Conclusion}
 
-% todo
-Cela nous a également permis de découvrir Android Studio
+Ce projet a été l'une de nos première occasion de mettre en œuvre nos nouvelles connaissance en développement Android.
 
-Travailler sur le service, la sauvegarde et la communication avec l'application m'a énormément appris sur le contexte et le fonctionnement interne d'Android. Je déplore le manque de constance sur la méthodologie appliquée entre les différentes API.
+Le rythme d'avancement du projet a été exponentielle car au début du projet nos médiocres compétences ne nous permettais pas de développer rapidement mais cela nous a permis d'avoir de plus en plus d'expérience.
+L'expérience acquise nous a rendu de plus en plus productif au fur et à mesure que nos connaissances en développement Android augmentaient et que la méthodologie de la plateforme était assimilée.
+
+Ce projet nous a également permis de découvrir Android Studio, cet environnement de développement proposé par la suite d'IntelliJ IDEA. Nous avons pas mal de peine à prendre nos marques dans ce nouvel IDE ainsi qu'avec Gradle, le système d'automatisation de compilation.
+
+Travailler sur le service, la sauvegarde et la communication avec l'application nous a énormément appris sur le contexte et le fonctionnement interne d'Android. Nous déplorons le manque de constance sur la méthodologie appliquée entre les différentes API.
 Par ailleurs les procédés à mettre en place me semblent bancals.
+
+\chapter{Annexes}
+
+\minitoc
+
+\section{Planification initiale}
+\label{planification}
+
+Diagrame de Gannt réalisé avec le logiciel Gantt Projet\cite{ganttproject}
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=1.0\textwidth]{../Planification/Planification.jpg}
+\end{figure}
+
+\section{UML}
+\label{uml}
+Le diagram de classe suivant a été réalisé avec l'outil Astah Community\cite{astah}
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=1.0\textwidth]{../UML/Class_diagram.png}
+\end{figure}
+
+\newpage
+
+\section{Maquettes}
+\label{maquettes}
+
+Les maquettes suivantes ont été réalisé avec l'outil Pencil\cite{pencil}
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../maquettes/images/listalertes.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../maquettes/images/configalertemain.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../maquettes/images/configalertetempsunique.png}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../maquettes/images/configalertetempsrepetition.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../maquettes/images/configalertelocation.png}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../maquettes/images/configalertebatterie.png}
+    \end{minipage}
+\end{figure}
+
+\newpage
+
+\section{Captures d'écran de l'application}
+
+Les captures d'écrans ont été effectué sur un téléphone portable Google Pixel 2.
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../img/listAlert.jpeg}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../img/addAlertTime.jpeg}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../img/addAlertPeriodicDay.jpeg}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../img/addAlertPeriodicMonth.jpeg}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../img/addAlertPeriodicWeek.jpeg}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../img/addAlertLocation.jpeg}
+    \end{minipage}
+\end{figure}
+
+\begin{figure}[!ht]
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../img/addAlertBattery.jpeg}
+    \end{minipage}\hfill
+    \begin{minipage}{0.32\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../img/notifications.jpeg}
+    \end{minipage}\hfill
+\end{figure}
+
 
 \begin{thebibliography}{9}
 \bibitem{service}
-20.10.2018 : \url{https://fabcirablog.weebly.com/blog/creating-a-never-ending-background-service-in-android}
 C'est un exemple de service qui tourne constamment, donc qu'il redémarre dès qu'il s'arrête, et qui lance périodiquement du code
+\url{https://fabcirablog.weebly.com/blog/creating-a-never-ending-background-service-in-android}
+Date de dernière consultation : 20.10.2018
+
 \bibitem{notification}
-10.11.2018 : \url{https://developer.android.com/training/notify-user/build-notification#java}
 C'est de la documentation pour envoyer des notifications.
+\url{https://developer.android.com/training/notify-user/build-notification#java}
+Date de dernière consultation : 10.11.2018
+
 \bibitem{sonnerie}
-16.11.2018 :  \url{http://dostmuhammad.com/blog/how-to-play-ringtonealarmnotification-sound-in-android/}
 C'est de la documentation pour lancer des sonneries.
+\url{http://dostmuhammad.com/blog/how-to-play-ringtonealarmnotification-sound-in-android/}
+Date de dernière consultation : 16.11.2018
 
 \bibitem{ghifttt}
-15.01.2018 : \url{https://github.com/IFTTT/IFTTTSDK-Android}
 Page Github du SDK IFTTT pour Android.
+\url{https://github.com/IFTTT/IFTTTSDK-Android}
+Date de dernière consultation : 15.01.2018
+
+\bibitem{ganttproject}
+Site web de l'outil GanttProject
+\url{https://www.ganttproject.biz/}
+Date de dernière consultation : 27.01.2018
+
+\bibitem{astah}
+Site web de l'outil Astah Community
+\url{http://astah.net/editions/community}
+Date de dernière consultation : 27.01.2018
+
+\bibitem{pencil}
+Site web de l'outil Pencil Project
+\url{https://pencil.evolus.vn/Downloads.html}
+Date de dernière consultation : 27.01.2018
 
 \end{thebibliography}
 
